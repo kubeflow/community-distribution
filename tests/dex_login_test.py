@@ -27,10 +27,6 @@ REQUEST_TIMEOUT_SECONDS = 15
 # and optional recovery after a 403 response.
 MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION = 8
 PARALLEL_TEST_TIMEOUT_BUFFER_SECONDS = 30
-PARALLEL_TEST_TIMEOUT_SECONDS = (
-    REQUEST_TIMEOUT_SECONDS * MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION
-    + PARALLEL_TEST_TIMEOUT_BUFFER_SECONDS
-)
 # Every login in the burst ends in a code exchange that updates the one Dex
 # OfflineSessions object of the user, because oauth2-proxy requests
 # offline_access. Dex v2.46.1 retries a conflicting Kubernetes update four
@@ -41,6 +37,14 @@ PARALLEL_TEST_TIMEOUT_SECONDS = (
 # attempt; any other error fails the session. The burst reports how many
 # sessions needed the second attempt.
 PARALLEL_SESSION_ATTEMPTS = 2
+# The batch timeout covers every attempt a session may make, so a session whose
+# first attempt fails at the callback still has time to finish its second one.
+PARALLEL_TEST_TIMEOUT_SECONDS = (
+    REQUEST_TIMEOUT_SECONDS
+    * MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION
+    * PARALLEL_SESSION_ATTEMPTS
+    + PARALLEL_TEST_TIMEOUT_BUFFER_SECONDS
+)
 CALLBACK_PATH = "/oauth2/callback"
 KUBECTL_TIMEOUT_SECONDS = 120
 KUBECTL_REQUEST_TIMEOUT = "30s"

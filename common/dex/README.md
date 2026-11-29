@@ -185,7 +185,7 @@ data:
     web:
       http: 0.0.0.0:5556
     logger:
-      level: "debug"
+      level: "info"
       format: text
     oauth2:
       skipApprovalScreen: true

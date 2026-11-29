@@ -23,8 +23,9 @@ config:
   # -- Skip Dex approval screen.
   skipApprovalScreen: true
   # -- Lifetime of the ID tokens Dex issues. Istio rejects an expired token, so
-  # oauth2-proxy refreshes the session before this lifetime ends (cookie_refresh
-  # in the oauth2-proxy chart must stay below it).
+  # oauth2-proxy refreshes the session before this lifetime ends. When you change
+  # it, set session.cookieRefresh in the oauth2-proxy chart below it (that chart
+  # refreshes every 59m by default).
   idTokenLifetime: 1h
   # -- Time after login at which the refresh token, and with it the session,
   # ends however active the user is. cookie_expire in the oauth2-proxy chart
