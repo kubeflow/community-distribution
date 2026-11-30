@@ -75,16 +75,7 @@ jobs:
           --timeout 600s
 
     - name: Copy and execute the pipeline run script in KF Notebook
-      run: |
-        kubectl -n kubeflow-user-example-com exec test-0 -- \
-          python -m pip install "kfp==2.18.2" "kfp-kubernetes==2.18.2"
-
-        kubectl -n kubeflow-user-example-com cp \
-          ./tests/pipeline_run_and_wait_kubeflow.py \
-          test-0:/home/jovyan/pipeline_run_and_wait_kubeflow.py
-
-        kubectl -n kubeflow-user-example-com exec -ti \
-          test-0 -- python /home/jovyan/pipeline_run_and_wait_kubeflow.py
+      run: ./tests/pipeline_run_and_wait_kubeflow.sh test-0
 
     - name: Apply Pod Security Standards restricted levels
       run: ./tests/PSS_enable.sh

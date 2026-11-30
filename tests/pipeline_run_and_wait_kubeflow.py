@@ -4,6 +4,7 @@ from kfp import dsl
 from kfp import kubernetes
 import kfp
 import logging
+import os
 import signal
 import sys
 
@@ -17,7 +18,7 @@ logging.basicConfig(
 
 pipeline_client = kfp.Client()
 experiment_name = "my-experiment"
-experiment_namespace = "kubeflow-user-example-com"
+experiment_namespace = os.environ.get("KF_PROFILE", "kubeflow-user-example-com")
 RUN_TIMEOUT_SECONDS = 5 * 60
 
 
