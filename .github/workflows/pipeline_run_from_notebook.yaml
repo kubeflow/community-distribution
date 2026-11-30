@@ -14,6 +14,10 @@ on:
     - common/cert-manager/**
     - common/oauth2-proxy/**
     - common/istio*/**
+    - tests/pipeline*
+    - tests/kubeflow_profile_install.sh
+    - tests/PSS_enable.sh
+    - tests/notebook.test.kubeflow-user-example.com.yaml
     - common/kubeflow-namespace/**
 
 permissions:
@@ -58,7 +62,7 @@ jobs:
       run: ./tests/notebooks_install.sh
 
     - name: Create KF Profile
-      run: ./tests/kubeflow_profile_install.sh
+      run: ./tests/kubeflow_profile_install.sh restricted
 
     - name: Apply PodDefaults to access ml-pipeline with projected token
       run: kubectl apply -f tests/poddefaults.access-ml-pipeline.kubeflow-user-example-com.yaml
@@ -71,13 +75,7 @@ jobs:
           --timeout 600s
 
     - name: Copy and execute the pipeline run script in KF Notebook
-      run: |
-        kubectl -n kubeflow-user-example-com cp \
-          ./tests/pipeline_run_and_wait_kubeflow.py \
-          test-0:/home/jovyan/pipeline_run_and_wait_kubeflow.py
-
-        kubectl -n kubeflow-user-example-com exec -ti \
-          test-0 -- python /home/jovyan/pipeline_run_and_wait_kubeflow.py
+      run: ./tests/pipeline_run_and_wait.sh test-0
 
     - name: Apply Pod Security Standards restricted levels
       run: ./tests/PSS_enable.sh

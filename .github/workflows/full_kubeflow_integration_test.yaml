@@ -186,15 +186,7 @@ jobs:
         kubectl wait --for=condition=Ready pod -l app=test -n $KF_PROFILE --timeout=180s
 
     - name: Copy and execute the pipeline run script in KF Notebook
-      run: |
-        cp tests/pipeline_run_and_wait_kubeflow.py /tmp/run_pipeline_temp.py
-        sed -i "s/experiment_namespace = \"kubeflow-user-example-com\"/experiment_namespace = \"$KF_PROFILE\"/g" /tmp/run_pipeline_temp.py
-        sed -i 's/except Exception:/except Exception as e:/g' /tmp/run_pipeline_temp.py
-        sed -i 's/logger.info("Experiment not found, trying to create experiment.")/logger.info("Experiment not found, trying to create experiment. Error: " + str(e))/g' /tmp/run_pipeline_temp.py
-
-        kubectl -n $KF_PROFILE cp /tmp/run_pipeline_temp.py test-0:/home/jovyan/pipeline_run_and_wait_kubeflow.py
-
-        kubectl -n $KF_PROFILE exec test-0 -- python /home/jovyan/pipeline_run_and_wait_kubeflow.py
+      run: ./tests/pipeline_run_and_wait.sh test-0 "${KF_PROFILE}"
 
     - name: Run Katib Test
       run: ./tests/katib_test.sh "${KF_PROFILE}"
