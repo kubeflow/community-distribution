@@ -15,14 +15,9 @@ metadata:
 spec:
   template:
     spec:
-      securityContext:
-        fsGroup: 100
-        runAsNonRoot: true
-        seccompProfile:
-          type: RuntimeDefault
       containers:
       - name: spark-test
-        image: ghcr.io/kubeflow/kubeflow/notebook-servers/jupyter-scipy:v1.11.0
+        image: ghcr.io/kubeflow/kubeflow/notebook-servers/jupyter-scipy:v1.11.1
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
@@ -30,6 +25,8 @@ spec:
             drop:
             - ALL
           runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
         resources:
           limits:
             cpu: "0.6"

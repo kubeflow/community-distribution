@@ -6,7 +6,6 @@ on:
     - .github/workflows/pipeline_run_from_notebook.yaml
     - applications/notebooks-v1/**
     - applications/pipeline/upstream/**
-    - applications/pipeline/restricted-pss/**
     - tests/istio*
     - tests/dashboard_install.sh
     - tests/notebooks_install.sh

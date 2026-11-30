@@ -23,7 +23,6 @@ on:
     - tests/kubeflow_profile_install.sh
     - tests/PSS_enable.sh
     - applications/katib/overlays/**
-    - applications/pipeline/restricted-pss/**
     - tests/workspaces_install.sh
     - tests/workspaces_test.sh
     - applications/workspaces/**

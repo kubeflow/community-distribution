@@ -758,14 +758,14 @@ metadata:
   name: $WORKSPACES_FIXTURE
   namespace: $KF_PROFILE
 spec:
-  paused: true
-  kind: jupyterlab
-  podTemplate:
-    volumes:
-      home: $WORKSPACES_CLAIM
-    options:
-      imageConfig: "jupyter-scipy:v1.10.0"
-      podConfig: "tiny_cpu"
+    paused: true
+    kind: jupyterlab
+    podTemplate:
+        volumes:
+            home: $WORKSPACES_CLAIM
+        options:
+            imageConfig: "jupyter-scipy:v1.11.1"
+            podConfig: "tiny_cpu"
 EOF
     kubectl wait --for=jsonpath='{.status.state}'=Paused "workspace/$WORKSPACES_FIXTURE" -n "$KF_PROFILE" --timeout=300s
 
@@ -810,14 +810,14 @@ metadata:
   name: helm-lifecycle-invalid
   namespace: $KF_PROFILE
 spec:
-  paused: true
-  kind: helm-lifecycle-kind-that-does-not-exist
-  podTemplate:
-    volumes:
-      home: helm-lifecycle-invalid-home
-    options:
-      imageConfig: "jupyter-scipy:v1.10.0"
-      podConfig: "tiny_cpu"
+    paused: true
+    kind: helm-lifecycle-kind-that-does-not-exist
+    podTemplate:
+        volumes:
+            home: helm-lifecycle-invalid-home
+        options:
+            imageConfig: "jupyter-scipy:v1.11.1"
+            podConfig: "tiny_cpu"
 EOF
         then
             kubectl delete workspace helm-lifecycle-invalid -n "$KF_PROFILE" --wait=false || true

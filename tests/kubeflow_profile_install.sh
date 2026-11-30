@@ -7,22 +7,22 @@ kubectl logs -n kubeflow "$PROFILE_CONTROLLER_POD"
 KF_PROFILE=kubeflow-user-example-com
 kubectl -n "$KF_PROFILE" get pods,configmaps,secrets
 
-PSS_ENFORCE="${1:-baseline}"
+PSS_ENFORCEMENT_LEVEL="${1:-baseline}"
 
 kubectl label namespace "$KF_PROFILE" \
-  "pod-security.kubernetes.io/enforce=${PSS_ENFORCE}" \
+  "pod-security.kubernetes.io/enforce=${PSS_ENFORCEMENT_LEVEL}" \
   --overwrite
 
-if [[ "$PSS_ENFORCE" == "restricted" ]]; then
+if [[ "$PSS_ENFORCEMENT_LEVEL" == "restricted" ]]; then
   kubectl label namespace "$KF_PROFILE" \
     pod-security.kubernetes.io/enforce-version=latest \
     --overwrite
 fi
 
 kubectl get namespace "$KF_PROFILE" \
-  -o jsonpath='{.metadata.labels.pod-security\.kubernetes\.io/enforce}' | grep -qx "$PSS_ENFORCE"
+  -o jsonpath='{.metadata.labels.pod-security\.kubernetes\.io/enforce}' | grep -qx "$PSS_ENFORCEMENT_LEVEL"
 
-if [[ "$PSS_ENFORCE" == "restricted" ]]; then
+if [[ "$PSS_ENFORCEMENT_LEVEL" == "restricted" ]]; then
   kubectl get namespace "$KF_PROFILE" \
     -o jsonpath='{.metadata.labels.pod-security\.kubernetes\.io/enforce-version}' | grep -qx latest
 fi

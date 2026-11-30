@@ -7,7 +7,6 @@ on:
     - applications/dashboard/**
     - applications/workspaces/**
     - applications/pipeline/upstream/**
-    - applications/pipeline/restricted-pss/**
     - tests/istio*
     - common/cert-manager/**
     - common/oauth2-proxy/**

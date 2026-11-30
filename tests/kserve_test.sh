@@ -76,7 +76,6 @@ kubectl wait --for=condition=Ready inferenceservice/isvc-sklearn -n ${NAMESPACE}
 # the host-based route (path-based may return 404 before the route is
 # configured, which would false-positive exit the loop).
 echo "Waiting for AuthorizationPolicy to propagate..."
-STABLE_POLL_COUNT=0
 for attempt in $(seq 1 24); do
   POLL_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
     -H "Authorization: Bearer ${KSERVE_M2M_TOKEN}" \
@@ -84,14 +83,9 @@ for attempt in $(seq 1 24); do
     -H "Content-Type: application/json" \
     "http://${KSERVE_INGRESS_HOST_PORT}/v1/models/isvc-sklearn:predict" \
     -d '{"instances": [[6.8, 2.8, 4.8, 1.4]]}')
-  if [ "$POLL_CODE" != "403" ]; then
-    STABLE_POLL_COUNT=$((STABLE_POLL_COUNT + 1))
-    if [ "$STABLE_POLL_COUNT" -eq 2 ]; then
-      echo "AuthorizationPolicy propagated after $((attempt * 5)) seconds (HTTP ${POLL_CODE})"
-      break
-    fi
-  else
-    STABLE_POLL_COUNT=0
+  if [ "$POLL_CODE" = "200" ]; then
+    echo "AuthorizationPolicy propagated after $((attempt * 5)) seconds (HTTP ${POLL_CODE})"
+    break
   fi
   if [ "$attempt" -eq 24 ]; then
     echo "FAIL: AuthorizationPolicy did not propagate within 120 seconds"
@@ -444,7 +438,6 @@ RAW_HOST="isvc-sklearn-raw-${NAMESPACE}.example.com"
 # Wait for AuthorizationPolicy to propagate through Envoy by polling
 # until an authenticated request is no longer denied by the default policy.
 echo "Waiting for AuthorizationPolicy to propagate..."
-STABLE_POLL_COUNT=0
 for attempt in $(seq 1 24); do
   POLL_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
     -H "Authorization: Bearer ${KSERVE_M2M_TOKEN}" \
@@ -452,14 +445,9 @@ for attempt in $(seq 1 24); do
     -H "Content-Type: application/json" \
     "http://${KSERVE_INGRESS_HOST_PORT}/v1/models/isvc-sklearn-raw:predict" \
     -d '{"instances": [[6.8, 2.8, 4.8, 1.4]]}')
-  if [ "$POLL_CODE" != "403" ]; then
-    STABLE_POLL_COUNT=$((STABLE_POLL_COUNT + 1))
-    if [ "$STABLE_POLL_COUNT" -eq 2 ]; then
-      echo "AuthorizationPolicy propagated after $((attempt * 5)) seconds (HTTP ${POLL_CODE})"
-      break
-    fi
-  else
-    STABLE_POLL_COUNT=0
+  if [ "$POLL_CODE" = "200" ]; then
+    echo "AuthorizationPolicy propagated after $((attempt * 5)) seconds (HTTP ${POLL_CODE})"
+    break
   fi
   if [ "$attempt" -eq 24 ]; then
     echo "FAIL: AuthorizationPolicy did not propagate within 120 seconds"
