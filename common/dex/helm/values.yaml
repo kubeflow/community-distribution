@@ -27,9 +27,8 @@ config:
   # it, set session.cookieRefresh in the oauth2-proxy chart below it (that chart
   # refreshes every 59m by default).
   idTokenLifetime: 1h
-  # -- Time after login at which the refresh token, and with it the session,
-  # ends however active the user is. cookie_expire in the oauth2-proxy chart
-  # must not exceed it.
+  # -- Maximum refresh-token age measured from the original login.
+  # Previously issued ID tokens remain valid until their expiration.
   refreshTokenAbsoluteLifetime: 168h
   # -- Time for which a rotated refresh token may still be used. Concurrent
   # browser requests refresh with the previous session cookie until the first
