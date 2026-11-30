@@ -559,6 +559,8 @@ This will cause brief downtime for the affected controller but is safe since the
 
 ### Version-Specific Upgrade Notes
 
+We only support the linear upgrade path, including all minor releases. Apply the notes for each release below in order.
+
 #### Kubeflow Pipelines 2.18.2
 
 Review the [Pipelines 2.18 upgrade guide](https://github.com/kubeflow/pipelines/blob/2.18.2/docs/operator-guides/upgrade-2.18.md), including custom roles, artifact endpoints, package mirrors, and database preparation. The first adoption of the shared TensorBoard signing key briefly interrupts the Pipelines user interface and invalidates existing TensorBoard URLs; reopen the viewers afterward. Automatic artifact previews can contain sample data or model configuration, and legacy cache entries with unknown ownership are no longer reused by default.
