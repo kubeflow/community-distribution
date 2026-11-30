@@ -52,7 +52,7 @@ class SynchronizationReplaySelectionTest(unittest.TestCase):
     def test_integration_workflows_use_the_synchronized_sdk_version(self):
         script = (REPOSITORY_ROOT / SYNCHRONIZATION_SCRIPT).read_text()
         version_match = re.search(
-            r'^COMPONENT_VERSION="([^"]+)"$', script, re.MULTILINE
+            r'^SDK_VERSION="([^"]+)"$', script, re.MULTILINE
         )
         self.assertIsNotNone(version_match)
         version = version_match.group(1)

@@ -30,7 +30,7 @@ on:
     - tests/workspacekind.test.yaml
     - applications/spark/sparkapplication_example.yaml
     - tests/kubeflow_profile_install.sh
-    - tests/pipeline_run_and_wait_kubeflow.*
+    - tests/pipeline_run_and_wait.*
     - tests/port_forward_gateway.sh
     - tests/trainer_test.sh
     - tests/trainer_test.py
@@ -59,7 +59,7 @@ on:
     - tests/workspacekind.test.yaml
     - applications/spark/sparkapplication_example.yaml
     - tests/kubeflow_profile_install.sh
-    - tests/pipeline_run_and_wait_kubeflow.*
+    - tests/pipeline_run_and_wait.*
     - tests/port_forward_gateway.sh
     - tests/trainer_test.sh
     - tests/trainer_test.py
@@ -259,7 +259,7 @@ jobs:
         kubectl wait --for=condition=Ready pod -l app=test -n $KF_PROFILE --timeout=180s
 
     - name: Copy and execute the pipeline run script in KF Notebook
-      run: ./tests/pipeline_run_and_wait_kubeflow.sh test-0 "${KF_PROFILE}"
+      run: ./tests/pipeline_run_and_wait.sh test-0 "${KF_PROFILE}"
 
     - name: Run Katib Test
       run: ./tests/katib_test.sh "${KF_PROFILE}"

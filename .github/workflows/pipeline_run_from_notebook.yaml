@@ -75,7 +75,7 @@ jobs:
           --timeout 600s
 
     - name: Copy and execute the pipeline run script in KF Notebook
-      run: ./tests/pipeline_run_and_wait_kubeflow.sh test-0
+      run: ./tests/pipeline_run_and_wait.sh test-0
 
     - name: Apply Pod Security Standards restricted levels
       run: ./tests/PSS_enable.sh
