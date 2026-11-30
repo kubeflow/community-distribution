@@ -88,11 +88,8 @@ for attempt in $(seq 1 24); do
     break
   fi
   if [ "$attempt" -eq 24 ]; then
-    if [ "$POLL_CODE" = "403" ]; then
-      echo "FAIL: AuthorizationPolicy did not propagate within 120 seconds"
-      exit 1
-    fi
-    echo "Route still answers HTTP ${POLL_CODE} after 120 seconds; continuing with the tests"
+    echo "FAIL: AuthorizationPolicy did not propagate within 120 seconds"
+    exit 1
   fi
   sleep 5
 done

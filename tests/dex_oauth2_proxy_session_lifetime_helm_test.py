@@ -32,14 +32,6 @@ OAUTH2_PROXY_CREDENTIALS = (
 
 
 class SessionLifetimeHelmTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.helm_plugins = tempfile.TemporaryDirectory()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.helm_plugins.cleanup()
-
     def render(self, release, chart_directory, namespace, values):
         command = [
             HELM_BINARY,
@@ -52,14 +44,15 @@ class SessionLifetimeHelmTest(unittest.TestCase):
         for value in values:
             command.extend(["--set-string", value])
         environment = os.environ.copy()
-        environment["HELM_PLUGINS"] = self.helm_plugins.name
-        result = subprocess.run(
-            command,
-            check=True,
-            capture_output=True,
-            text=True,
-            env=environment,
-        )
+        with tempfile.TemporaryDirectory() as plugins_directory:
+            environment["HELM_PLUGINS"] = plugins_directory
+            result = subprocess.run(
+                command,
+                check=True,
+                capture_output=True,
+                text=True,
+                env=environment,
+            )
         return [manifest for manifest in yaml.safe_load_all(result.stdout) if manifest]
 
     def render_oauth2_proxy_arguments(self, *values):

@@ -22,7 +22,8 @@ data:
       # common/oauth2-proxy/base/oauth2_proxy.cfg.
       idTokens: "1h"
       refreshTokens:
-        # The login ends this long after it was made, however active the user is.
+        # Refreshes stop this long after login; the last ID token can remain
+        # valid for up to one more hour.
         absoluteLifetime: "168h"
         # Dex rotates the refresh token on every use. The browser sends concurrent
         # requests with the previous session cookie until the first refreshed

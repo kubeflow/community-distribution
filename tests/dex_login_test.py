@@ -27,15 +27,14 @@ REQUEST_TIMEOUT_SECONDS = 15
 # and optional recovery after a 403 response.
 MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION = 8
 PARALLEL_TEST_TIMEOUT_BUFFER_SECONDS = 30
-# Every login in the burst ends in a code exchange that updates the one Dex
-# OfflineSessions object of the user, because oauth2-proxy requests
-# offline_access. Dex v2.46.1 retries a conflicting Kubernetes update four
-# times within about 2.5 ms (retryOnConflict in storage/kubernetes/storage.go),
-# less than one API round trip, so one of eight simultaneous exchanges can lose
-# every attempt and oauth2-proxy answers 500 at the callback. Only that
-# failure, a 500 whose final URL is /oauth2/callback, is given a second
-# attempt; any other error fails the session. The burst reports how many
-# sessions needed the second attempt.
+# Each login requesting offline_access updates the user's shared OfflineSessions
+# object in Dex. Concurrent logins can exhaust Dex v2.46.1's four Kubernetes
+# conflict retries, which run within milliseconds (retryOnConflict in
+# storage/kubernetes/storage.go), and OAuth2 Proxy then returns HTTP 500 at
+# /oauth2/callback.
+# Retry a callback HTTP 500 once to tolerate this known failure; the response
+# alone does not establish a storage conflict. Other errors fail immediately,
+# and the burst reports how many sessions needed a second attempt.
 PARALLEL_SESSION_ATTEMPTS = 2
 # The batch timeout covers every attempt a session may make, so a session whose
 # first attempt fails at the callback still has time to finish its second one.
@@ -54,18 +53,16 @@ DEX_POD_SELECTOR = "app=dex"
 DEX_AUTHCODE_RESOURCE = "authcodes.dex.coreos.com"
 
 
-class CallbackStorageConflictError(RuntimeError):
-    """oauth2-proxy answered 500 at /oauth2/callback: the code exchange lost the
-    Dex OfflineSessions update to a concurrent login of the same user."""
+class CallbackServerError(RuntimeError):
+    """OAuth2 Proxy returned HTTP 500 at the authentication callback."""
 
 
-def _raise_for_callback_conflict(response: requests.Response, step: str) -> None:
+def _raise_for_callback_server_error(response: requests.Response, step: str) -> None:
     if response.status_code == 500 and urlsplit(response.url).path.endswith(
         CALLBACK_PATH
     ):
-        raise CallbackStorageConflictError(
-            f"HTTP status code '500' at {CALLBACK_PATH} after {step}: "
-            "Dex OfflineSessions conflict"
+        raise CallbackServerError(
+            f"HTTP status code '500' at {CALLBACK_PATH} after {step}"
         )
 
 
@@ -247,7 +244,7 @@ class DexSessionManager:
                     },
                 )
 
-            _raise_for_callback_conflict(response, "the login POST")
+            _raise_for_callback_server_error(response, "the login POST")
             if response.status_code != 200:
                 raise RuntimeError(
                     f"HTTP status code '{response.status_code}' for POST against: {dex_login_url}"
@@ -267,7 +264,7 @@ class DexSessionManager:
                 response = self._request_post(
                     session, dex_approval_url, form_data={"approval": "approve"}
                 )
-                _raise_for_callback_conflict(response, "the approval POST")
+                _raise_for_callback_server_error(response, "the approval POST")
                 if response.status_code != 200:
                     raise RuntimeError(
                         "HTTP status code "
@@ -441,36 +438,30 @@ def run_parallel_authentication_session(
                 succeeded=True,
                 attempts=attempt,
             )
-        except CallbackStorageConflictError as callback_conflict:
-            error_message = str(callback_conflict)
+        except CallbackServerError as callback_error:
+            error_message = str(callback_error)
             if attempt < PARALLEL_SESSION_ATTEMPTS:
                 print(
                     f"session={session_index} attempt={attempt} failed with "
                     f"{error_message}; retrying once"
                 )
                 continue
-            return ParallelAuthenticationResult(
-                session_index=session_index,
-                succeeded=False,
-                error_message=error_message,
-                attempts=attempt,
-            )
         except Exception as authentication_exception:
             error_message = str(authentication_exception)
-            return ParallelAuthenticationResult(
-                session_index=session_index,
-                succeeded=False,
-                error_message=error_message,
-                attempts=attempt,
-            )
+        return ParallelAuthenticationResult(
+            session_index=session_index,
+            succeeded=False,
+            error_message=error_message,
+            attempts=attempt,
+        )
 
 
 def run_parallel_validation() -> None:
     """
     Validates that:
     1. PARALLEL_SESSIONS concurrent authentication sessions all succeed against a
-       multi-replica Dex deployment, allowing one retry per session for the Dex
-       OfflineSessions conflict described at PARALLEL_SESSION_ATTEMPTS.
+          multi-replica Dex deployment, allowing one retry per session for HTTP 500
+          at /oauth2/callback.
     2. Authentication traffic is distributed across at least two Dex replicas (load balancer
        is working). With no sessionAffinity on the Dex Service, the Kubernetes load
        balancer distributes connections freely, so a single burst is sufficient to
