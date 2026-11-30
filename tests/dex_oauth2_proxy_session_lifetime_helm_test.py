@@ -32,7 +32,7 @@ OAUTH2_PROXY_CREDENTIALS = (
 
 
 class SessionLifetimeHelmTest(unittest.TestCase):
-    def render(self, release, chart_directory, namespace, values):
+    def render(self, release, chart_directory, namespace, values, *, typed_values=()):
         command = [
             HELM_BINARY,
             "template",
@@ -43,6 +43,8 @@ class SessionLifetimeHelmTest(unittest.TestCase):
         ]
         for value in values:
             command.extend(["--set-string", value])
+        for value in typed_values:
+            command.extend(["--set", value])
         environment = os.environ.copy()
         with tempfile.TemporaryDirectory() as plugins_directory:
             environment["HELM_PLUGINS"] = plugins_directory
@@ -55,12 +57,13 @@ class SessionLifetimeHelmTest(unittest.TestCase):
             )
         return [manifest for manifest in yaml.safe_load_all(result.stdout) if manifest]
 
-    def render_oauth2_proxy_arguments(self, *values):
+    def render_oauth2_proxy_arguments(self, *values, typed_values=()):
         manifests = self.render(
             "oauth2-proxy",
             OAUTH2_PROXY_CHART_DIRECTORY,
             "oauth2-proxy",
             OAUTH2_PROXY_CREDENTIALS + values,
+            typed_values=typed_values,
         )
         deployment = next(
             manifest
@@ -105,6 +108,32 @@ class SessionLifetimeHelmTest(unittest.TestCase):
                 if argument.startswith("--cookie-refresh")
             ],
             ["--cookie-refresh=29m"],
+        )
+
+    def test_cookie_refresh_argument_preserves_zero(self):
+        for values, typed_values in [
+            (("session.cookieRefresh=0",), ()),
+            ((), ("session.cookieRefresh=0",)),
+        ]:
+            with self.subTest(typed_values=typed_values):
+                arguments = self.render_oauth2_proxy_arguments(
+                    *values, typed_values=typed_values
+                )
+                self.assertEqual(
+                    [
+                        argument
+                        for argument in arguments
+                        if argument.startswith("--cookie-refresh")
+                    ],
+                    ["--cookie-refresh=0"],
+                )
+
+    def test_cookie_refresh_argument_is_absent_for_null(self):
+        arguments = self.render_oauth2_proxy_arguments(
+            typed_values=("session.cookieRefresh=null",)
+        )
+        self.assertFalse(
+            any(argument.startswith("--cookie-refresh") for argument in arguments)
         )
 
     def test_dex_expiry_defaults(self):
