@@ -11,9 +11,11 @@ on:
     - tests/PSS_enable.sh
     - common/dex/base/**
     - common/dex/overlays/oauth2-proxy/**
+    - common/dex/components/session-bound-refresh-tokens/**
     - tests/istio*
     - tests/dex_login_test.py
     - tests/dex_session_refresh_test.py
+    - tests/dex_sign_out_test.py
     - tests/cert_manager_install.sh
     - tests/dashboard_install.sh
     - tests/multi_tenancy_install.sh
@@ -97,6 +99,39 @@ jobs:
 
     - name: Test session refresh
       run: python3 tests/dex_session_refresh_test.py
+
+    - name: Bind the Dex refresh tokens to the Dex session
+      run: |
+        # Applies the optional component to Dex, OAuth2 Proxy and the dashboard as
+        # installed above.
+        mkdir session-bound-refresh-tokens
+        cat > session-bound-refresh-tokens/kustomization.yaml <<'EOF'
+        apiVersion: kustomize.config.k8s.io/v1beta1
+        kind: Kustomization
+        resources:
+        - ../common/dex/overlays/oauth2-proxy
+        - ../common/oauth2-proxy/overlays/m2m-dex-and-kind
+        - ../applications/dashboard/overlays/istio
+        components:
+        - ../common/dex/components/session-bound-refresh-tokens
+        EOF
+        kustomize build session-bound-refresh-tokens | kubectl apply -f -
+        # The component replaces the whole Dex configuration, so the ID token
+        # lifetime is shortened again, as for the session refresh test above.
+        dex_configuration=$(kubectl -n auth get configmap dex -o jsonpath='{.data.config\.yaml}' \
+          | sed 's/idTokens: "1h"/idTokens: "1m"/')
+        grep -q 'idTokens: "1m"' <<< "$dex_configuration"
+        grep -q 'refreshTokenLifetime: session' <<< "$dex_configuration"
+        kubectl -n auth patch configmap dex --type merge \
+          --patch "$(jq -n --arg configuration "$dex_configuration" '{data: {"config.yaml": $configuration}}')"
+        kubectl -n auth rollout restart deployment/dex
+        kubectl -n auth rollout status deployment/dex --timeout=180s
+        kubectl -n oauth2-proxy set env deployment/oauth2-proxy OAUTH2_PROXY_COOKIE_REFRESH=30s
+        kubectl -n oauth2-proxy rollout status deployment/oauth2-proxy --timeout=180s
+        kubectl -n kubeflow rollout status deployment/dashboard --timeout=180s
+
+    - name: Test sign-out
+      run: python3 tests/dex_sign_out_test.py
 
     - name: Collect Logs on Failure
       if: failure()

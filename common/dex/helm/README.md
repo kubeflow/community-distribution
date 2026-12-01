@@ -140,6 +140,18 @@ Changing a connector changes the configuration checksum on the Dex Deployment, s
 
 Leaving `config.connectors` empty renders exactly the Kustomize baseline.
 
+## Revoking the refresh token at sign-out
+
+`sessions.enabled=true` enables the experimental Dex sessions and binds the
+refresh tokens of the OAuth2 Proxy client to the Dex browser session, so that
+signing out revokes them. It needs `session.dexSessionsEnabled=true` in the
+OAuth2 Proxy chart and
+`centralDashboard.logoutUrl=/oauth2/sign_out?rd=%2Fdex%2Flogout` in the dashboard
+chart. The session limits follow `config.refreshTokenAbsoluteLifetime` unless
+`sessions.absoluteLifetime` and `sessions.validIfNotUsedFor` are set. See
+[the Kustomize component](../components/session-bound-refresh-tokens/README.md)
+for how it works and its trade-offs, in particular for upstream connectors.
+
 ## Namespace names
 
 Namespace names are fixed to match the Kustomize baseline and `kubeflow-namespaces` foundation chart. Dex workloads use `auth`, Istio gateway references use `kubeflow` and `istio-system`, and oauth2-proxy references use `oauth2-proxy`. These names are not configurable.
