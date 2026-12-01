@@ -1,0 +1,11 @@
+# With sessions enabled, Dex answers prompt=none with login_required when the
+# browser has no Dex session yet, so nobody could log in. Command line flags take
+# precedence over oauth2_proxy.cfg: the empty --prompt removes prompt = "none",
+# and --approval-prompt=auto replaces the default approval_prompt=force, which
+# would make Dex show its approval screen at every login.
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --prompt=
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --approval-prompt=auto

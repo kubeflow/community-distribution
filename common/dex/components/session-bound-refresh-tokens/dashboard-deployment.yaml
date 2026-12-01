@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+spec:
+  template:
+    spec:
+      containers:
+      - name: dashboard
+        env:
+        # The logout button opens this address in the browser. OAuth2 Proxy clears
+        # its cookie and redirects to Dex, and the browser sends the dex_session
+        # cookie (path /dex) along, which tells Dex whose session to end. A
+        # request from OAuth2 Proxy itself (backend_logout_url) carries no such
+        # cookie, so it cannot end the session.
+        - name: LOGOUT_URL
+          value: /oauth2/sign_out?rd=%2Fdex%2Flogout

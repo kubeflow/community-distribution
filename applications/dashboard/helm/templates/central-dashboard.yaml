@@ -27,7 +27,7 @@ spec:
         - name: DASHBOARD_CONFIGMAP
           value: dashboard-config
         - name: LOGOUT_URL
-          value: /oauth2/sign_out
+          value: {{ .Values.centralDashboard.logoutUrl | quote }}
         - name: POD_NAMESPACE
           valueFrom:
             fieldRef:

@@ -85,6 +85,13 @@ spec:
       {{- if and (ne .Values.session.cookieRefresh nil) (ne (toString .Values.session.cookieRefresh) "") }}
         - --cookie-refresh={{ .Values.session.cookieRefresh }}
 {{- end }}
+{{- if not (kindIs "bool" .Values.session.dexSessionsEnabled) }}
+{{- fail (printf "session.dexSessionsEnabled must be a boolean, true or false without quotes; got %s" (kindOf .Values.session.dexSessionsEnabled)) }}
+{{- end }}
+{{- if .Values.session.dexSessionsEnabled }}
+        - --prompt=
+        - --approval-prompt=auto
+{{- end }}
         env:
         - name: OAUTH2_PROXY_CLIENT_ID
           valueFrom:
