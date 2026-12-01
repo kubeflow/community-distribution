@@ -22,6 +22,13 @@ oauth2Proxy:
   # -- Render oauth2-proxy workload resources.
   enabled: true
 
+session:
+  # -- Interval at which oauth2-proxy refreshes the session with the Dex refresh
+  # token. Empty keeps cookie_refresh from files/oauth2_proxy.cfg (59m). It must
+  # stay below config.idTokenLifetime in the dex chart (1h by default), or Istio
+  # rejects requests once the ID token expires. Example: 29m for a 30m lifetime.
+  cookieRefresh: ""
+
 networkPolicies:
   # -- Render oauth2-proxy namespace NetworkPolicies.
   enabled: true

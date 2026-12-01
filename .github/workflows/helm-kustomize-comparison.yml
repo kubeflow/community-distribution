@@ -115,6 +115,7 @@ jobs:
         python tests/dex_helm_connectors_test.py
         python tests/helm_credential_guards_test.py
         python tests/dex_helm_crd_lifecycle_test.py
+        python tests/dex_oauth2_proxy_session_lifetime_helm_test.py
     - name: Test Katib Helm behavior
       run: python tests/katib_helm_chart_test.py
     - name: Test Istio Helm behavior

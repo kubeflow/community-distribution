@@ -6,6 +6,28 @@ This is Istio's recommended approach for External Authorization[^2]. It is not l
 of `oauth2-proxy`[^3] alone. This method is an industry standard, meeting all of Kubeflow's
 current and foreseeable authentication needs.
 
+## Session lifetime
+
+Dex issues ID tokens for one hour. OAuth2 Proxy requests `offline_access` and refreshes the session after 59 minutes (`cookie_refresh` in `common/oauth2-proxy/base/oauth2_proxy.cfg`). Connectors without refresh support, such as SAML and authproxy, require a longer `expiry.idTokens` setting if sessions must last longer than one hour.
+
+Dex refuses refreshes 168 hours after the original login (`expiry.refreshTokens.absoluteLifetime` in `common/dex/base/config-map.yaml`). The last ID token issued before that deadline can remain valid for up to one more hour. The browser cookie has a sliding 168-hour idle limit (`cookie_expire`), renewed on refresh; OAuth2 Proxy clears it when Dex refuses a refresh.
+
+Dex keeps one refresh token per user, connector and client. A second browser login replaces the first browser's refresh token, so the first browser must log in again at its next refresh, within the hour. For copies of the same session cookie, a refresh by either holder invalidates the other holder's refresh token after the 60-second reuse interval.
+
+Signing out (`/oauth2/sign_out`) clears the OAuth2 Proxy cookie in that browser only; it does not revoke the Dex refresh token inside it. A copy of the cookie taken before sign-out can therefore keep refreshing the session until the 168-hour absolute lifetime, unless the user logs in again from another browser, which replaces that refresh token as described above. An administrator can end such a session by deleting the user's refresh token in Dex storage (`refreshtokens.dex.coreos.com` in the `auth` namespace). Revoking the refresh token at sign-out requires Dex's RP-initiated logout with session-bound refresh tokens, which Dex v2.46.1 offers only behind the experimental `DEX_SESSIONS_ENABLED` feature flag, so it is not enabled here.
+
+Clients that discard refreshed cookies, including `kfp.Client(cookies=...)`, are affected even without another holder: after the first refresh, the fixed cookie stops working when its old refresh token leaves the 60-second reuse interval. Long-running clients should use the Kubernetes service account token flow described in the next section.
+
+Dex rotates refresh tokens and accepts the previous token for 60 seconds (`reuseInterval`) so concurrent requests using the old cookie can succeed. OAuth2 Proxy does not serialize refreshes with the cookie session store. Istio forwards refreshed cookies through `set-cookie` in `headersToDownstreamOnAllow` of the `oauth2-proxy` extension provider.
+
+Simultaneous logins for one account can fail with HTTP 500 at `/oauth2/callback` when Dex updates the account's shared `OfflineSessions` object. Dex v2.46.1 has a short retry window for conflicting Kubernetes updates. The parallel login test allows one retry for a callback HTTP 500 and reports retries; the status alone does not establish a storage conflict. Other errors fail immediately.
+
+OAuth2 Proxy splits a session cookie above 4 KB into numbered parts and, when reading a request, prefers an unsplit cookie if one is present. A session that grows past 4 KB on a refresh, for example after the user joins more groups, leaves the old unsplit cookie beside the new parts, and the browser is served from the old cookie until its refresh token leaves the 60-second reuse interval; OAuth2 Proxy then clears every part and the user logs in again ([oauth2-proxy#3486](https://github.com/oauth2-proxy/oauth2-proxy/issues/3486), fix proposed in [oauth2-proxy#3491](https://github.com/oauth2-proxy/oauth2-proxy/pull/3491)). The Redis session store is not affected.
+
+The [Dex and OAuth2 Proxy workflow](../../.github/workflows/dex_oauth2-proxy_test.yaml) verifies refresh and reuse-window behavior with `tests/dex_session_refresh_test.py`, using an ID token lifetime of one minute.
+
+Both Dex and OAuth2 Proxy read their configuration once at start, and their ConfigMaps keep their names with Kustomize and with Helm, so an installation upgraded in place keeps the previous lifetimes until the deployments are restarted: `kubectl -n auth rollout restart deployment/dex` and `kubectl -n oauth2-proxy rollout restart deployment/oauth2-proxy`. Existing sessions survive the restart, because OAuth2 Proxy keeps them in the cookie and Dex keeps refresh tokens and signing keys in Kubernetes storage.
+
 ## Kubeflow Pipelines User and M2M Authentication and Authorization
 
 The Kubeflow Pipelines component relies on the built-in kubernetes functionalities to authenticate and authorize
@@ -127,7 +149,7 @@ data:
     set_authorization_header = true
     set_xauthrequest = true
     cookie_name = "oauth2_proxy_kubeflow"
-    cookie_expire = "24h"
+    cookie_expire = "168h"
     cookie_refresh = "59m" # This improves the user experience a lot
     redirect_url = "https://$MY_PUBLIC_KUBEFLOW_DOMAIN/oauth2/callback"
     relative_redirect_url = false

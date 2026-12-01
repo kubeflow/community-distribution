@@ -1,5 +1,5 @@
 config:
-  logLevel: debug
+  logLevel: info
 
 oidcClient:
   secret: pUBnBOY80SnXgjibTYM9ZWNzY2xreNGQok

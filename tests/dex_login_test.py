@@ -27,10 +27,24 @@ REQUEST_TIMEOUT_SECONDS = 15
 # and optional recovery after a 403 response.
 MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION = 8
 PARALLEL_TEST_TIMEOUT_BUFFER_SECONDS = 30
+# Each login requesting offline_access updates the user's shared OfflineSessions
+# object in Dex. Concurrent logins can exhaust Dex v2.46.1's four Kubernetes
+# conflict retries, which run within milliseconds (retryOnConflict in
+# storage/kubernetes/storage.go), and OAuth2 Proxy then returns HTTP 500 at
+# /oauth2/callback.
+# Retry a callback HTTP 500 once to tolerate this known failure; the response
+# alone does not establish a storage conflict. Other errors fail immediately,
+# and the burst reports how many sessions needed a second attempt.
+PARALLEL_SESSION_ATTEMPTS = 2
+# The batch timeout covers every attempt a session may make, so a session whose
+# first attempt fails at the callback still has time to finish its second one.
 PARALLEL_TEST_TIMEOUT_SECONDS = (
-    REQUEST_TIMEOUT_SECONDS * MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION
+    REQUEST_TIMEOUT_SECONDS
+    * MAXIMUM_SEQUENTIAL_HTTP_REQUESTS_PER_SESSION
+    * PARALLEL_SESSION_ATTEMPTS
     + PARALLEL_TEST_TIMEOUT_BUFFER_SECONDS
 )
+CALLBACK_PATH = "/oauth2/callback"
 KUBECTL_TIMEOUT_SECONDS = 120
 KUBECTL_REQUEST_TIMEOUT = "30s"
 
@@ -39,11 +53,25 @@ DEX_POD_SELECTOR = "app=dex"
 DEX_AUTHCODE_RESOURCE = "authcodes.dex.coreos.com"
 
 
+class CallbackServerError(RuntimeError):
+    """OAuth2 Proxy returned HTTP 500 at the authentication callback."""
+
+
+def _raise_for_callback_server_error(response: requests.Response, step: str) -> None:
+    if response.status_code == 500 and urlsplit(response.url).path.endswith(
+        CALLBACK_PATH
+    ):
+        raise CallbackServerError(
+            f"HTTP status code '500' at {CALLBACK_PATH} after {step}"
+        )
+
+
 @dataclass
 class ParallelAuthenticationResult:
     session_index: int
     succeeded: bool
     error_message: str = ""
+    attempts: int = 1
 
 
 class DexSessionManager:
@@ -216,6 +244,7 @@ class DexSessionManager:
                     },
                 )
 
+            _raise_for_callback_server_error(response, "the login POST")
             if response.status_code != 200:
                 raise RuntimeError(
                     f"HTTP status code '{response.status_code}' for POST against: {dex_login_url}"
@@ -235,6 +264,7 @@ class DexSessionManager:
                 response = self._request_post(
                     session, dex_approval_url, form_data={"approval": "approve"}
                 )
+                _raise_for_callback_server_error(response, "the approval POST")
                 if response.status_code != 200:
                     raise RuntimeError(
                         "HTTP status code "
@@ -400,17 +430,29 @@ def run_single_authentication() -> str:
 def run_parallel_authentication_session(
     session_index: int,
 ) -> ParallelAuthenticationResult:
-    try:
-        run_single_authentication()
-        return ParallelAuthenticationResult(
-            session_index=session_index,
-            succeeded=True,
-        )
-    except Exception as authentication_exception:
+    for attempt in range(1, PARALLEL_SESSION_ATTEMPTS + 1):
+        try:
+            run_single_authentication()
+            return ParallelAuthenticationResult(
+                session_index=session_index,
+                succeeded=True,
+                attempts=attempt,
+            )
+        except CallbackServerError as callback_error:
+            error_message = str(callback_error)
+            if attempt < PARALLEL_SESSION_ATTEMPTS:
+                print(
+                    f"session={session_index} attempt={attempt} failed with "
+                    f"{error_message}; retrying once"
+                )
+                continue
+        except Exception as authentication_exception:
+            error_message = str(authentication_exception)
         return ParallelAuthenticationResult(
             session_index=session_index,
             succeeded=False,
-            error_message=str(authentication_exception),
+            error_message=error_message,
+            attempts=attempt,
         )
 
 
@@ -418,7 +460,8 @@ def run_parallel_validation() -> None:
     """
     Validates that:
     1. PARALLEL_SESSIONS concurrent authentication sessions all succeed against a
-       multi-replica Dex deployment.
+          multi-replica Dex deployment, allowing one retry per session for HTTP 500
+          at /oauth2/callback.
     2. Authentication traffic is distributed across at least two Dex replicas (load balancer
        is working). With no sessionAffinity on the Dex Service, the Kubernetes load
        balancer distributes connections freely, so a single burst is sufficient to
@@ -453,6 +496,7 @@ def run_parallel_validation() -> None:
 
     # Run all parallel authentication sessions and collect results
     authentication_failures = []
+    retried_sessions = []
     with concurrent.futures.ThreadPoolExecutor(
         max_workers=PARALLEL_SESSIONS
     ) as executor:
@@ -469,6 +513,8 @@ def run_parallel_validation() -> None:
                 authentication_result = future.result()
                 if not authentication_result.succeeded:
                     authentication_failures.append(authentication_result)
+                elif authentication_result.attempts > 1:
+                    retried_sessions.append(authentication_result.session_index)
         except concurrent.futures.TimeoutError as timeout_error:
             pending_futures = [
                 future for future in futures if future not in completed_futures
@@ -492,6 +538,10 @@ def run_parallel_validation() -> None:
             ]
         )
         raise RuntimeError(f"Parallel authentication session failures: {error_summary}")
+    print(
+        f"Parallel authentication burst: {PARALLEL_SESSIONS} sessions succeeded, "
+        f"{len(retried_sessions)} needed a second attempt {retried_sessions}"
+    )
 
     # Verify that at least two distinct replicas handled authentication requests.
     # This confirms the load balancer is distributing traffic across pods.

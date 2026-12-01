@@ -82,6 +82,9 @@ spec:
       - args:
         - --http-address=0.0.0.0:4180
         - --config=/etc/oauth2_proxy/oauth2_proxy.cfg
+      {{- if and (ne .Values.session.cookieRefresh nil) (ne (toString .Values.session.cookieRefresh) "") }}
+        - --cookie-refresh={{ .Values.session.cookieRefresh }}
+{{- end }}
         env:
         - name: OAUTH2_PROXY_CLIENT_ID
           valueFrom:

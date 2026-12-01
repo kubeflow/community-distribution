@@ -18,10 +18,15 @@ data:
     web:
       http: 0.0.0.0:5556
     logger:
-      level: "debug"
+      level: "info"
       format: text
     oauth2:
       skipApprovalScreen: true
+    expiry:
+      idTokens: "1h"
+      refreshTokens:
+        absoluteLifetime: "168h"
+        reuseInterval: "60s"
     enablePasswordDB: true
     staticPasswords:
     - email: user@example.com
@@ -53,7 +58,7 @@ if ! kubectl get deploy -n auth dex -o yaml | grep -q "OIDC_CLIENT_ID"; then
   kubectl create secret generic dex-secret -n auth \
     --from-literal=DEX_USER_PASSWORD=$(python3 -c 'from passlib.hash import bcrypt; print(bcrypt.using(rounds=12, ident="2y").hash("12341234"))') \
     --dry-run=client -o yaml | kubectl apply -f -
-    
+
   kubectl create secret generic oidc-client-secret -n auth \
     --from-literal=OIDC_CLIENT_ID=kubeflow-oidc-authservice \
     --from-literal=OIDC_CLIENT_SECRET=pUBnBOY80SnXgjibTYM9ZWNzY2xreNGQok \

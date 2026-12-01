@@ -54,6 +54,23 @@ helm install oauth2-proxy ./common/oauth2-proxy/helm \
   --values ./oauth2-proxy-values.yaml
 ```
 
+## Session refresh
+
+oauth2-proxy refreshes the session every 59 minutes (`cookie_refresh` in
+`files/oauth2_proxy.cfg`), just inside the 1 hour ID token lifetime of the
+`dex` chart. Istio rejects an expired ID token, so if you change
+`config.idTokenLifetime` in the `dex` chart, set `session.cookieRefresh` below
+it, for example:
+
+```yaml
+# dex values
+config:
+  idTokenLifetime: 30m
+# oauth2-proxy values
+session:
+  cookieRefresh: 29m
+```
+
 ## Kustomize Mapping
 
 - `ci/values-m2m-dex-and-kind.yaml`: `common/oauth2-proxy/overlays/m2m-dex-and-kind`
