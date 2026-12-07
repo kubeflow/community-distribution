@@ -4,8 +4,8 @@
 # the upstream feature gates fails here and must update this patch deliberately.
 # Keep this list identical to kuberay-operator.featureGates in ../../helm/values.yaml.
 - op: test
-  path: /spec/template/spec/containers/0/args/9
-  value: --feature-gates=RayClusterStatusConditions=true,RayJobDeletionPolicy=true,RayMultiHostIndexing=true,RayServiceIncrementalUpgrade=true,RayCronJob=false,RayClusterMTLS=false,RayClusterNetworkPolicy=false,RayClusterHistoryServer=false
+  path: /spec/template/spec/containers/0/args/10
+  value: --feature-gates=RayClusterStatusConditions=true,RayJobDeletionPolicy=true,RayMultiHostIndexing=true,RayServiceIncrementalUpgrade=true,RayCronJob=false,RayClusterMTLS=false,RayClusterNetworkPolicy=false,RayClusterHistoryServer=false,RayNodeEventForwarder=false,NodeLabelDelivery=false
 - op: replace
-  path: /spec/template/spec/containers/0/args/9
-  value: --feature-gates=RayClusterStatusConditions=true,RayJobDeletionPolicy=true,RayMultiHostIndexing=true,RayServiceIncrementalUpgrade=true,RayCronJob=false,RayClusterMTLS=false,RayClusterNetworkPolicy=true,RayClusterHistoryServer=false
+  path: /spec/template/spec/containers/0/args/10
+  value: --feature-gates=RayClusterStatusConditions=true,RayJobDeletionPolicy=true,RayMultiHostIndexing=true,RayServiceIncrementalUpgrade=true,RayCronJob=false,RayClusterMTLS=false,RayClusterNetworkPolicy=true,RayClusterHistoryServer=false,RayNodeEventForwarder=false,NodeLabelDelivery=false
