@@ -2158,7 +2158,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  kubeflow_pipelines_version: v2.18.2
+  kubeflow_pipelines_version: v2.18.3
 kind: ConfigMap
 metadata:
   labels:
@@ -2233,7 +2233,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  image: ghcr.io/kubeflow/kfp-frontend:2.18.2
+  image: ghcr.io/kubeflow/kfp-frontend:2.18.3
   job-template: "apiVersion: batch/v1\nkind: Job\nmetadata:\n  # The generated ConfigMap hash also names\
     \ the Job, allowing image/template upgrades.\n  name: ml-pipeline-ui-signing-key-init\nspec:\n  backoffLimit:\
     \ 3\n  activeDeadlineSeconds: 300\n  template:\n    metadata:\n      labels:\n        sidecar.istio.io/inject:\
@@ -2258,7 +2258,7 @@ metadata:
     app.kubernetes.io/component: ml-pipeline
     app.kubernetes.io/name: kubeflow-pipelines
     application-crd-id: kubeflow-pipelines
-  name: ml-pipeline-ui-signing-key-init-hdbk86mt57
+  name: ml-pipeline-ui-signing-key-init-2c6fdh72hm
   namespace: kubeflow
 ---
 apiVersion: v1
@@ -2297,7 +2297,7 @@ data:
   USERID_PREFIX: ''
   V1_ALLOWED_NAMESPACES: ''
   appName: pipeline
-  appVersion: 2.18.2
+  appVersion: 2.18.3
   autoUpdatePipelineDefaultVersion: 'true'
   bucketName: mlpipeline
   cacheDb: cachedb
@@ -2702,7 +2702,7 @@ spec:
               name: mysql-secret
         - name: WEBHOOK_PORT
           value: '8443'
-        image: ghcr.io/kubeflow/kfp-cache-server:2.18.2
+        image: ghcr.io/kubeflow/kfp-cache-server:2.18.3
         imagePullPolicy: Always
         name: server
         ports:
@@ -2819,7 +2819,7 @@ spec:
         envFrom:
         - configMapRef:
             name: kubeflow-pipelines-profile-controller-env-5252m69c4c
-        image: ghcr.io/kubeflow/kfp-profile-controller:2.18.2
+        image: ghcr.io/kubeflow/kfp-profile-controller:2.18.3
         livenessProbe:
           httpGet:
             path: /healthz
@@ -2883,7 +2883,7 @@ spec:
       containers:
       - args:
         - /etc/envoy/envoy-config.yaml
-        image: ghcr.io/kubeflow/kfp-metadata-envoy:2.18.2
+        image: ghcr.io/kubeflow/kfp-metadata-envoy:2.18.3
         livenessProbe:
           httpGet:
             path: /server_info
@@ -3087,7 +3087,7 @@ spec:
       - env:
         - name: NAMESPACE_TO_WATCH
           value: ''
-        image: ghcr.io/kubeflow/kfp-metadata-writer:2.18.2
+        image: ghcr.io/kubeflow/kfp-metadata-writer:2.18.3
         name: main
         securityContext:
           allowPrivilegeEscalation: false
@@ -3176,7 +3176,7 @@ spec:
           value: '2'
         - name: LOG_LEVEL
           value: info
-        image: ghcr.io/kubeflow/kfp-persistence-agent:2.18.2
+        image: ghcr.io/kubeflow/kfp-persistence-agent:2.18.3
         imagePullPolicy: IfNotPresent
         name: ml-pipeline-persistenceagent
         resources:
@@ -3318,7 +3318,7 @@ spec:
             configMapKeyRef:
               key: cronScheduleTimezone
               name: pipeline-install-config
-        image: ghcr.io/kubeflow/kfp-scheduled-workflow-controller:2.18.2
+        image: ghcr.io/kubeflow/kfp-scheduled-workflow-controller:2.18.3
         imagePullPolicy: IfNotPresent
         name: ml-pipeline-scheduledworkflow
         ports:
@@ -3503,7 +3503,7 @@ spec:
               key: ALLOWED_ARTIFACT_ENDPOINTS
               name: pipeline-install-config
               optional: true
-        image: ghcr.io/kubeflow/kfp-frontend:2.18.2
+        image: ghcr.io/kubeflow/kfp-frontend:2.18.3
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -3583,7 +3583,7 @@ spec:
           value: ''
         - name: MAX_NUM_VIEWERS
           value: '50'
-        image: ghcr.io/kubeflow/kfp-viewer-crd-controller:2.18.2
+        image: ghcr.io/kubeflow/kfp-viewer-crd-controller:2.18.3
         imagePullPolicy: Always
         name: ml-pipeline-viewer-crd
         securityContext:
@@ -3633,7 +3633,7 @@ spec:
       - env:
         - name: ENABLE_PYTHON_VISUALIZATIONS
           value: 'false'
-        image: ghcr.io/kubeflow/kfp-visualization-server:2.18.2
+        image: ghcr.io/kubeflow/kfp-visualization-server:2.18.3
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -3704,7 +3704,7 @@ spec:
         env:
         - name: MYSQL_ALLOW_EMPTY_PASSWORD
           value: 'true'
-        image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+        image: mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
         name: mysql
         ports:
         - containerPort: 3306
@@ -3884,7 +3884,7 @@ spec:
         - --configmap
         - workflow-controller-configmap
         - --executor-image
-        - quay.io/argoproj/argoexec:v4.1.6
+        - quay.io/argoproj/argoexec:v4.1.7
         command:
         - workflow-controller
         env:
@@ -3895,7 +3895,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: quay.io/argoproj/workflow-controller:v4.1.6
+        image: quay.io/argoproj/workflow-controller:v4.1.7
         livenessProbe:
           failureThreshold: 3
           httpGet:
@@ -3962,7 +3962,7 @@ spec:
         - --discovery-interval=3600s
         command:
         - /usr/bin/metacontroller
-        image: ghcr.io/metacontroller/metacontroller:v4.17.9@sha256:9c33122e55a130852b6c5f79755f9552eac2f7d42930fc3b228ba3be2e2545e6
+        image: ghcr.io/metacontroller/metacontroller:v4.18.1@sha256:565793478d528ce9f12d56031c2e3b8e970b5f6ae410c8d7cc72b68d2608536a
         livenessProbe:
           httpGet:
             path: /healthz
@@ -4004,7 +4004,7 @@ metadata:
     app.kubernetes.io/component: ml-pipeline
     app.kubernetes.io/name: kubeflow-pipelines
     application-crd-id: kubeflow-pipelines
-  name: ml-pipeline-ui-signing-key-init-hdbk86mt57
+  name: ml-pipeline-ui-signing-key-init-2c6fdh72hm
   namespace: kubeflow
 spec:
   activeDeadlineSeconds: 300
@@ -4030,13 +4030,13 @@ spec:
           valueFrom:
             configMapKeyRef:
               key: secretName
-              name: ml-pipeline-ui-signing-key-init-hdbk86mt57
+              name: ml-pipeline-ui-signing-key-init-2c6fdh72hm
         - name: SIGNING_SECRET_KEY
           valueFrom:
             configMapKeyRef:
               key: secretKey
-              name: ml-pipeline-ui-signing-key-init-hdbk86mt57
-        image: ghcr.io/kubeflow/kfp-frontend:2.18.2
+              name: ml-pipeline-ui-signing-key-init-2c6fdh72hm
+        image: ghcr.io/kubeflow/kfp-frontend:2.18.3
         imagePullPolicy: IfNotPresent
         name: initialize
         resources:
