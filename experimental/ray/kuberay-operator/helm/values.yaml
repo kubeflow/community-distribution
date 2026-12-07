@@ -31,3 +31,7 @@ kuberay-operator:
     enabled: true
   - name: RayClusterHistoryServer
     enabled: false
+  - name: RayNodeEventForwarder
+    enabled: false
+  - name: NodeLabelDelivery
+    enabled: false

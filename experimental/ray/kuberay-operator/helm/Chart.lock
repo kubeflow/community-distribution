@@ -1,6 +1,6 @@
 dependencies:
 - name: kuberay-operator
   repository: https://ray-project.github.io/kuberay-helm/
-  version: 1.7.3
-digest: sha256:49045a317e0f2554dcb737350ff8a58542b624cb9ab82614f98ef74586fc75d7
-generated: "2026-11-23T15:34:32.0505886+01:00"
+  version: 1.8.0
+digest: sha256:6cd791500c35bae957d584e6bd7f237aff9da58170131d056938231c50574c50
+generated: "2026-12-07T17:42:15.5141025+01:00"
