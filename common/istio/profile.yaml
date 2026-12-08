@@ -18,7 +18,7 @@ spec:
           value: "true"
   hub: docker.io/istio
   profile: default
-  tag: 1.32.0
+  tag: 1.32.1
   values:
     defaultRevision: ""
     gateways:

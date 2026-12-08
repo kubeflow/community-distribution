@@ -79,7 +79,7 @@ data:
           aud: istio-ca
       sts:
         servicePort: 0
-      tag: "1.32.0"
+      tag: "1.32.1"
       variant: ""
       waypoint:
         affinity: {}
