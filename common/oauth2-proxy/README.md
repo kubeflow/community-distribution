@@ -148,6 +148,8 @@ data:
     skip_provider_button = true
     set_authorization_header = true
     set_xauthrequest = true
+
+    # If you change the cookie_name, please ensure that you change the target_cookie name in common/istio/istio-install/overlays/oauth2-proxy/envoy-filter-gateway.yaml, too
     cookie_name = "oauth2_proxy_kubeflow"
     cookie_expire = "168h"
     cookie_refresh = "59m" # This improves the user experience a lot
