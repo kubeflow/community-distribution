@@ -38,7 +38,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/source: 'true'
     eventing.knative.dev/source: 'true'
     knative.dev/crd-install: 'true'
@@ -283,7 +283,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -486,7 +486,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -834,7 +834,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/source: 'true'
     eventing.knative.dev/source: 'true'
     knative.dev/crd-install: 'true'
@@ -999,7 +999,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/crd-install: 'true'
     kustomize.component: knative
   name: eventpolicies.eventing.knative.dev
@@ -1200,7 +1200,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -1483,7 +1483,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/crd-install: 'true'
     kustomize.component: knative
   name: eventtypes.eventing.knative.dev
@@ -1862,7 +1862,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -2249,7 +2249,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/source: 'true'
     eventing.knative.dev/source: 'true'
     knative.dev/crd-install: 'true'
@@ -2630,7 +2630,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -2771,7 +2771,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -3297,7 +3297,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/source: 'true'
     eventing.knative.dev/source: 'true'
     knative.dev/crd-install: 'true'
@@ -3646,7 +3646,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/crd-install: 'true'
     kustomize.component: knative
   name: requestreplies.eventing.knative.dev
@@ -3847,7 +3847,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     knative.dev/crd-install: 'true'
     kustomize.component: knative
@@ -4219,7 +4219,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/binding: 'true'
     duck.knative.dev/source: 'true'
     eventing.knative.dev/source: 'true'
@@ -4426,7 +4426,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/crd-install: 'true'
     kustomize.component: knative
   name: subscriptions.messaging.knative.dev
@@ -4677,7 +4677,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/crd-install: 'true'
     kustomize.component: knative
   name: triggers.eventing.knative.dev

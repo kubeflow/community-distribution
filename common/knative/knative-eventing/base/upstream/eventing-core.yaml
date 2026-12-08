@@ -3,7 +3,7 @@ kind: Namespace
 metadata:
   name: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: v1
@@ -12,7 +12,7 @@ metadata:
   name: eventing-controller
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -20,7 +20,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-controller
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -36,7 +36,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-controller-resolver
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -52,7 +52,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-controller-source-observer
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -68,7 +68,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-controller-sources-controller
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -84,7 +84,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-controller-manipulator
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -100,7 +100,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-controller-crossnamespace-subscriber
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -117,7 +117,7 @@ metadata:
   name: job-sink
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -125,7 +125,7 @@ kind: ClusterRoleBinding
 metadata:
   name: knative-eventing-job-sink
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -142,7 +142,7 @@ metadata:
   name: pingsource-mt-adapter
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -150,7 +150,7 @@ kind: ClusterRoleBinding
 metadata:
   name: knative-eventing-pingsource-mt-adapter
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -167,7 +167,7 @@ metadata:
   name: request-reply
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -175,7 +175,7 @@ kind: ClusterRoleBinding
 metadata:
   name: knative-eventing-request-reply
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -192,7 +192,7 @@ metadata:
   name: eventing-webhook
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -200,7 +200,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-webhook
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -217,7 +217,7 @@ metadata:
   namespace: knative-eventing
   name: eventing-webhook
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -233,7 +233,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-webhook-resolver
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -249,7 +249,7 @@ kind: ClusterRoleBinding
 metadata:
   name: eventing-webhook-podspecable-binding
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 subjects:
   - kind: ServiceAccount
@@ -266,7 +266,7 @@ metadata:
   name: config-br-default-channel
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 data:
   channel-template-spec: |
@@ -279,7 +279,7 @@ metadata:
   name: config-br-defaults
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 data:
   default-br-config: |
@@ -300,7 +300,7 @@ metadata:
   name: default-ch-webhook
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 data:
   default-ch-config: |
@@ -319,7 +319,7 @@ metadata:
   namespace: knative-eventing
   annotations:
     knative.dev/example-checksum: "9185c153"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 data:
   _example: |
@@ -379,7 +379,7 @@ metadata:
   labels:
     knative.dev/config-propagation: original
     knative.dev/config-category: eventing
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 data:
   kreference-group: "disabled"
@@ -433,7 +433,7 @@ metadata:
   name: config-leader-election
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   annotations:
     knative.dev/example-checksum: "f7948630"
@@ -481,7 +481,7 @@ metadata:
   labels:
     knative.dev/config-propagation: original
     knative.dev/config-category: eventing
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 data:
   zap-logger-config: |
@@ -517,7 +517,7 @@ metadata:
   labels:
     knative.dev/config-propagation: original
     knative.dev/config-category: eventing
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   annotations:
     knative.dev/example-checksum: "0270bb17"
@@ -586,7 +586,7 @@ metadata:
   name: config-sugar
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   annotations:
     knative.dev/example-checksum: "62dfac6f"
@@ -630,7 +630,7 @@ metadata:
   labels:
     knative.dev/config-propagation: original
     knative.dev/config-category: eventing
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   annotations:
     knative.dev/example-checksum: "04c7e9a3"
@@ -650,7 +650,7 @@ metadata:
   labels:
     knative.dev/high-availability: "true"
     app.kubernetes.io/component: eventing-controller
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
     bindings.knative.dev/exclude: "true"
 spec:
@@ -662,7 +662,7 @@ spec:
       labels:
         app: eventing-controller
         app.kubernetes.io/component: eventing-controller
-        app.kubernetes.io/version: "1.24.0"
+        app.kubernetes.io/version: "1.24.1"
         app.kubernetes.io/name: knative-eventing
     spec:
       affinity:
@@ -679,7 +679,7 @@ spec:
       containers:
         - name: eventing-controller
           terminationMessagePolicy: FallbackToLogsOnError
-          image: gcr.io/knative-releases/knative.dev/eventing/cmd/controller@sha256:2a411f7ce81ebd483071e2b85af99e9ee62a8e8fee049c32a0a52c9ce2819ec4
+          image: gcr.io/knative-releases/knative.dev/eventing/cmd/controller@sha256:7dafb87a262e48f3f1b0059cb96e76278ce875c470a82f437c6ad1c2787761d4
           resources:
             requests:
               cpu: 100m
@@ -696,9 +696,9 @@ spec:
             - name: METRICS_DOMAIN
               value: knative.dev/eventing
             - name: APISERVER_RA_IMAGE
-              value: gcr.io/knative-releases/knative.dev/eventing/cmd/apiserver_receive_adapter@sha256:0c553761a4b6553186bce7e39a5cdb225093e428393c5c4ee0ae724d83169941
+              value: gcr.io/knative-releases/knative.dev/eventing/cmd/apiserver_receive_adapter@sha256:61aa1fa40ea1523d2a97c30648eeec3c97ae0abb568c5b8541fda1f893581791
             - name: AUTH_PROXY_IMAGE
-              value: gcr.io/knative-releases/knative.dev/eventing/cmd/auth_proxy@sha256:4d771d0838a4cd759f0e4ef4c7182ddfe6fa752a9266b706255951a1602e964c
+              value: gcr.io/knative-releases/knative.dev/eventing/cmd/auth_proxy@sha256:db300093c80c4f6a572697195043c93322ffcc100292c1b9d2a3491df5468162
             - name: POD_NAME
               valueFrom:
                 fieldRef:
@@ -788,7 +788,7 @@ metadata:
   namespace: knative-eventing
   labels:
     app.kubernetes.io/component: job-sink
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   replicas: 1
@@ -800,7 +800,7 @@ spec:
       labels:
         sinks.knative.dev/sink: job-sink
         app.kubernetes.io/component: job-sink
-        app.kubernetes.io/version: "1.24.0"
+        app.kubernetes.io/version: "1.24.1"
         app.kubernetes.io/name: knative-eventing
     spec:
       affinity:
@@ -816,7 +816,7 @@ spec:
       containers:
         - name: job-sink
           terminationMessagePolicy: FallbackToLogsOnError
-          image: gcr.io/knative-releases/knative.dev/eventing/cmd/jobsink@sha256:d3db25a74681dbc9b13f9e97648e4250a845b78215bcef406eb94d8ca40ebfa1
+          image: gcr.io/knative-releases/knative.dev/eventing/cmd/jobsink@sha256:946a742288e4a0c99a8c4d92c2dbbd9108a9a60b7b1198cbb13af4ab75a6fc6b
           env:
             - name: SYSTEM_NAMESPACE
               valueFrom:
@@ -898,7 +898,7 @@ metadata:
   labels:
     sinks.knative.dev/sink: job-sink
     app.kubernetes.io/component: job-sink
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: job-sink
   namespace: knative-eventing
@@ -926,7 +926,7 @@ metadata:
   namespace: knative-eventing
   labels:
     app.kubernetes.io/component: pingsource-mt-adapter
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
     bindings.knative.dev/exclude: "true"
 spec:
@@ -941,7 +941,7 @@ spec:
         eventing.knative.dev/source: ping-source-controller
         sources.knative.dev/role: adapter
         app.kubernetes.io/component: pingsource-mt-adapter
-        app.kubernetes.io/version: "1.24.0"
+        app.kubernetes.io/version: "1.24.1"
         app.kubernetes.io/name: knative-eventing
     spec:
       affinity:
@@ -957,7 +957,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: dispatcher
-          image: gcr.io/knative-releases/knative.dev/eventing/cmd/mtping@sha256:14aa2fec23011c08c3ed5a9e6db99b171f49a7744685a0a85ed9313dd168c045
+          image: gcr.io/knative-releases/knative.dev/eventing/cmd/mtping@sha256:3add30e91c7d487a5397a84a89a54fea024aa294b7d276e0cd8fd6b915824db6
           env:
             - name: SYSTEM_NAMESPACE
               value: ''
@@ -1032,7 +1032,7 @@ metadata:
   namespace: knative-eventing
   labels:
     app.kubernetes.io/component: request-reply
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   replicas: 1
@@ -1044,12 +1044,12 @@ spec:
       labels:
         eventing.knative.dev/part-of: request-reply
         app.kubernetes.io/component: request-reply
-        app.kubernetes.io/version: "1.24.0"
+        app.kubernetes.io/version: "1.24.1"
         app.kubernetes.io/name: knative-eventing
     spec:
       containers:
         - name: request-reply
-          image: gcr.io/knative-releases/knative.dev/eventing/cmd/requestreply@sha256:e8ed257ac9531472ee59912477481dc811973aeecad5680a900f0062fdf6ce94
+          image: gcr.io/knative-releases/knative.dev/eventing/cmd/requestreply@sha256:99b6f4a8767bae0658879993593d6594ac07b9e65e38cf17541268e4bdb2185a
           volumeMounts:
             - name: aes-keys
               mountPath: /etc/secrets
@@ -1092,7 +1092,7 @@ metadata:
   labels:
     eventing.knative.dev/part-of: request-reply
     app.kubernetes.io/component: request-reply
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: request-reply
   namespace: knative-eventing
@@ -1115,7 +1115,7 @@ metadata:
   labels:
     eventing.knative.dev/part-of: request-reply
     app.kubernetes.io/component: request-reply
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: request-reply-keys
   namespace: knative-eventing
@@ -1127,7 +1127,7 @@ metadata:
   namespace: knative-eventing
   labels:
     app.kubernetes.io/component: eventing-webhook
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   scaleTargetRef:
@@ -1151,7 +1151,7 @@ metadata:
   namespace: knative-eventing
   labels:
     app.kubernetes.io/component: eventing-webhook
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   minAvailable: 80%
@@ -1166,7 +1166,7 @@ metadata:
   namespace: knative-eventing
   labels:
     app.kubernetes.io/component: eventing-webhook
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
     bindings.knative.dev/exclude: "true"
 spec:
@@ -1180,7 +1180,7 @@ spec:
         app: eventing-webhook
         role: eventing-webhook
         app.kubernetes.io/component: eventing-webhook
-        app.kubernetes.io/version: "1.24.0"
+        app.kubernetes.io/version: "1.24.1"
         app.kubernetes.io/name: knative-eventing
     spec:
       affinity:
@@ -1197,7 +1197,7 @@ spec:
       containers:
         - name: eventing-webhook
           terminationMessagePolicy: FallbackToLogsOnError
-          image: gcr.io/knative-releases/knative.dev/eventing/cmd/webhook@sha256:6537c9764d04372abdef88d576ee44bf718b83b55e5b07375710ea0e215633fe
+          image: gcr.io/knative-releases/knative.dev/eventing/cmd/webhook@sha256:9e1ba3e3680b144dca31c305b09c8068528d337e0df2c5d9e74752338d852ecb
           resources:
             requests:
               cpu: 100m
@@ -1265,7 +1265,7 @@ metadata:
   labels:
     role: eventing-webhook
     app.kubernetes.io/component: eventing-webhook
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: eventing-webhook
   namespace: knative-eventing
@@ -1285,7 +1285,7 @@ metadata:
     eventing.knative.dev/source: "true"
     duck.knative.dev/source: "true"
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   annotations:
     registry.knative.dev/eventTypes: |
@@ -1556,7 +1556,7 @@ metadata:
   labels:
     knative.dev/crd-install: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: eventing.knative.dev
@@ -1756,7 +1756,7 @@ metadata:
     knative.dev/crd-install: "true"
     messaging.knative.dev/subscribable: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: messaging.knative.dev
@@ -2099,7 +2099,7 @@ metadata:
     eventing.knative.dev/source: "true"
     duck.knative.dev/source: "true"
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: containersources.sources.knative.dev
 spec:
@@ -2259,7 +2259,7 @@ metadata:
   name: eventpolicies.eventing.knative.dev
   labels:
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: eventing.knative.dev
@@ -2457,7 +2457,7 @@ metadata:
   labels:
     knative.dev/crd-install: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: eventing.knative.dev
@@ -2735,7 +2735,7 @@ metadata:
   name: eventtypes.eventing.knative.dev
   labels:
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: eventing.knative.dev
@@ -3109,7 +3109,7 @@ metadata:
   labels:
     knative.dev/crd-install: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: sinks.knative.dev
@@ -3492,7 +3492,7 @@ metadata:
     eventing.knative.dev/source: "true"
     duck.knative.dev/source: "true"
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: integrationsources.sources.knative.dev
 spec:
@@ -3869,7 +3869,7 @@ metadata:
   labels:
     knative.dev/crd-install: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: sinks.knative.dev
@@ -4006,7 +4006,7 @@ metadata:
   labels:
     knative.dev/crd-install: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: flows.knative.dev
@@ -4519,7 +4519,7 @@ metadata:
     eventing.knative.dev/source: "true"
     duck.knative.dev/source: "true"
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   annotations:
     registry.knative.dev/eventTypes: |
@@ -4871,7 +4871,7 @@ metadata:
   name: requestreplies.eventing.knative.dev
   labels:
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: eventing.knative.dev
@@ -5069,7 +5069,7 @@ metadata:
   labels:
     knative.dev/crd-install: "true"
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: flows.knative.dev
@@ -5438,7 +5438,7 @@ metadata:
     duck.knative.dev/source: "true"
     duck.knative.dev/binding: "true"
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
   name: sinkbindings.sources.knative.dev
 spec:
@@ -5639,7 +5639,7 @@ metadata:
   name: subscriptions.messaging.knative.dev
   labels:
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: messaging.knative.dev
@@ -5886,7 +5886,7 @@ metadata:
   name: triggers.eventing.knative.dev
   labels:
     knative.dev/crd-install: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 spec:
   group: eventing.knative.dev
@@ -6146,7 +6146,7 @@ kind: ClusterRole
 metadata:
   name: addressable-resolver
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 aggregationRule:
   clusterRoleSelectors:
@@ -6160,7 +6160,7 @@ metadata:
   name: service-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6178,7 +6178,7 @@ metadata:
   name: serving-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6199,7 +6199,7 @@ metadata:
   name: channel-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6224,7 +6224,7 @@ metadata:
   name: broker-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6243,7 +6243,7 @@ metadata:
   name: flows-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6264,7 +6264,7 @@ metadata:
   name: jobsinks-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6283,7 +6283,7 @@ metadata:
   name: integrationsinks-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6302,7 +6302,7 @@ metadata:
   name: eventtransforms-addressable-resolver
   labels:
     duck.knative.dev/addressable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6321,7 +6321,7 @@ metadata:
   name: knative-eventing-auth-proxy
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6346,7 +6346,7 @@ kind: ClusterRole
 metadata:
   name: eventing-broker-filter
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6372,7 +6372,7 @@ kind: ClusterRole
 metadata:
   name: eventing-broker-ingress
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6389,7 +6389,7 @@ kind: ClusterRole
 metadata:
   name: eventing-config-reader
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6406,7 +6406,7 @@ kind: ClusterRole
 metadata:
   name: channelable-manipulator
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 aggregationRule:
   clusterRoleSelectors:
@@ -6420,7 +6420,7 @@ metadata:
   name: meta-channelable-manipulator
   labels:
     duck.knative.dev/channelable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6443,7 +6443,7 @@ metadata:
   name: knative-eventing-namespaced-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["eventing.knative.dev"]
@@ -6456,7 +6456,7 @@ metadata:
   name: knative-messaging-namespaced-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["messaging.knative.dev"]
@@ -6469,7 +6469,7 @@ metadata:
   name: knative-flows-namespaced-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["flows.knative.dev"]
@@ -6482,7 +6482,7 @@ metadata:
   name: knative-sources-namespaced-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["sources.knative.dev"]
@@ -6495,7 +6495,7 @@ metadata:
   name: knative-bindings-namespaced-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["bindings.knative.dev"]
@@ -6508,7 +6508,7 @@ metadata:
   name: knative-sinks-namespaced-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["sinks.knative.dev"]
@@ -6521,7 +6521,7 @@ metadata:
   name: knative-eventing-namespaced-edit
   labels:
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["eventing.knative.dev", "messaging.knative.dev", "sources.knative.dev", "flows.knative.dev", "bindings.knative.dev", "sinks.knative.dev"]
@@ -6534,7 +6534,7 @@ metadata:
   name: knative-eventing-namespaced-view
   labels:
     rbac.authorization.k8s.io/aggregate-to-view: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["eventing.knative.dev", "messaging.knative.dev", "sources.knative.dev", "flows.knative.dev", "bindings.knative.dev", "sinks.knative.dev"]
@@ -6547,7 +6547,7 @@ metadata:
   name: knative-eventing-eventpolicy-reader
   labels:
     rbac.authorization.k8s.io/aggregate-to-view: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups: ["eventing.knative.dev"]
@@ -6559,7 +6559,7 @@ kind: ClusterRole
 metadata:
   name: knative-eventing-controller
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6801,7 +6801,7 @@ kind: ClusterRole
 metadata:
   name: crossnamespace-subscriber
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 aggregationRule:
   clusterRoleSelectors:
@@ -6815,7 +6815,7 @@ metadata:
   name: channel-subscriber
   labels:
     duck.knative.dev/crossnamespace-subscribable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6831,7 +6831,7 @@ metadata:
   name: broker-subscriber
   labels:
     duck.knative.dev/crossnamespace-subscribable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6846,7 +6846,7 @@ kind: ClusterRole
 metadata:
   name: knative-eventing-job-sink
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6925,7 +6925,7 @@ kind: ClusterRole
 metadata:
   name: knative-eventing-pingsource-mt-adapter
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -6982,7 +6982,7 @@ kind: ClusterRole
 metadata:
   name: podspecable-binding
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 aggregationRule:
   clusterRoleSelectors:
@@ -6996,7 +6996,7 @@ metadata:
   name: builtin-podspecable-binding
   labels:
     duck.knative.dev/podspecable: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -7024,7 +7024,7 @@ kind: ClusterRole
 metadata:
   name: knative-eventing-request-reply
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -7078,7 +7078,7 @@ kind: ClusterRole
 metadata:
   name: source-observer
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 aggregationRule:
   clusterRoleSelectors:
@@ -7092,7 +7092,7 @@ metadata:
   name: eventing-sources-source-observer
   labels:
     duck.knative.dev/source: "true"
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -7113,7 +7113,7 @@ kind: ClusterRole
 metadata:
   name: knative-eventing-sources-controller
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -7216,7 +7216,7 @@ kind: ClusterRole
 metadata:
   name: knative-eventing-webhook
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -7365,7 +7365,7 @@ metadata:
   namespace: knative-eventing
   name: knative-eventing-webhook
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 rules:
   - apiGroups:
@@ -7385,7 +7385,7 @@ kind: ValidatingWebhookConfiguration
 metadata:
   name: config.webhook.eventing.knative.dev
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 webhooks:
   - admissionReviewVersions: ["v1", "v1beta1"]
@@ -7408,7 +7408,7 @@ kind: MutatingWebhookConfiguration
 metadata:
   name: webhook.eventing.knative.dev
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 webhooks:
   - admissionReviewVersions: ["v1", "v1beta1"]
@@ -7426,7 +7426,7 @@ kind: ValidatingWebhookConfiguration
 metadata:
   name: validation.webhook.eventing.knative.dev
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 webhooks:
   - admissionReviewVersions: ["v1", "v1beta1"]
@@ -7445,7 +7445,7 @@ metadata:
   name: eventing-webhook-certs
   namespace: knative-eventing
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 ---
 apiVersion: admissionregistration.k8s.io/v1
@@ -7453,7 +7453,7 @@ kind: MutatingWebhookConfiguration
 metadata:
   name: sinkbindings.webhook.sources.knative.dev
   labels:
-    app.kubernetes.io/version: "1.24.0"
+    app.kubernetes.io/version: "1.24.1"
     app.kubernetes.io/name: knative-eventing
 webhooks:
   - admissionReviewVersions: ["v1", "v1beta1"]

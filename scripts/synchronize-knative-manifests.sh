@@ -6,9 +6,9 @@ setup_error_handling
 require_helm_major_version 4
 COMPONENT_NAME="knative"
 REPOSITORY_NAME="knative"
-KN_SERVING_RELEASE="v1.24.0"
-KN_EXTENSION_RELEASE="v1.24.0"
-KN_EVENTING_RELEASE="v1.24.0"
+KN_SERVING_RELEASE="v1.24.1"
+KN_EXTENSION_RELEASE="v1.24.1"
+KN_EVENTING_RELEASE="v1.24.1"
 COMMIT="${KN_SERVING_RELEASE}/${KN_EVENTING_RELEASE}"
 BRANCH_NAME=${BRANCH_NAME:=synchronize-${COMPONENT_NAME}-manifests-${KN_SERVING_RELEASE?}}
 MANIFESTS_DIRECTORY=$(dirname "$SCRIPT_DIRECTORY")
@@ -30,7 +30,7 @@ wget -O "$DESTINATION_DIRECTORY/knative-serving-post-install-jobs/base/serving-p
 yq eval -i '... comments=""' "$DESTINATION_DIRECTORY/knative-serving/base/upstream/serving-core.yaml"
 yq eval -i '... comments=""' "$DESTINATION_DIRECTORY/knative-serving/base/upstream/net-istio.yaml"
 yq eval -i '... comments=""' "$DESTINATION_DIRECTORY/knative-serving-post-install-jobs/base/serving-post-install-jobs.yaml"
-yq eval -i 'select(.kind == "Job" and .metadata.generateName == "storage-version-migration-serving-") | .metadata.name = "storage-version-migration-serving"' "$DESTINATION_DIRECTORY/knative-serving-post-install-jobs/base/serving-post-install-jobs.yaml"
+yq eval --no-doc -i 'select(.kind == "Job" and .metadata.generateName == "storage-version-migration-serving-") | .metadata.name = "storage-version-migration-serving"' "$DESTINATION_DIRECTORY/knative-serving-post-install-jobs/base/serving-post-install-jobs.yaml"
 wget -O "$DESTINATION_DIRECTORY/knative-eventing/base/upstream/eventing-core.yaml" "https://github.com/knative/eventing/releases/download/knative-$KN_EVENTING_RELEASE/eventing-core.yaml"
 wget -O "$DESTINATION_DIRECTORY/knative-eventing/base/upstream/in-memory-channel.yaml" "https://github.com/knative/eventing/releases/download/knative-$KN_EVENTING_RELEASE/in-memory-channel.yaml"
 wget -O "$DESTINATION_DIRECTORY/knative-eventing/base/upstream/mt-channel-broker.yaml" "https://github.com/knative/eventing/releases/download/knative-$KN_EVENTING_RELEASE/mt-channel-broker.yaml"

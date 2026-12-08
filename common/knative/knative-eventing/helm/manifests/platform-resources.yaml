@@ -8,7 +8,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller
   namespace: knative-eventing
@@ -19,7 +19,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook
   namespace: knative-eventing
@@ -30,7 +30,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: job-sink
   namespace: knative-eventing
@@ -41,7 +41,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: pingsource-mt-adapter
   namespace: knative-eventing
@@ -52,7 +52,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: request-reply
   namespace: knative-eventing
@@ -63,7 +63,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-auth-proxy
   namespace: knative-eventing
@@ -91,7 +91,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-webhook
   namespace: knative-eventing
@@ -118,7 +118,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: addressable-resolver
 ---
@@ -128,7 +128,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: broker-addressable-resolver
@@ -149,7 +149,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/crossnamespace-subscribable: 'true'
     kustomize.component: knative
   name: broker-subscriber
@@ -167,7 +167,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/podspecable: 'true'
     kustomize.component: knative
   name: builtin-podspecable-binding
@@ -198,7 +198,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: channel-addressable-resolver
@@ -225,7 +225,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/crossnamespace-subscribable: 'true'
     kustomize.component: knative
   name: channel-subscriber
@@ -247,7 +247,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: channelable-manipulator
 ---
@@ -261,7 +261,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: crossnamespace-subscriber
 ---
@@ -271,7 +271,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-broker-filter
 rules:
@@ -299,7 +299,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-broker-ingress
 rules:
@@ -318,7 +318,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-config-reader
 rules:
@@ -337,7 +337,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/source: 'true'
     kustomize.component: knative
   name: eventing-sources-source-observer
@@ -361,7 +361,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: eventtransforms-addressable-resolver
@@ -382,7 +382,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: flows-addressable-resolver
@@ -405,7 +405,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: integrationsinks-addressable-resolver
@@ -426,7 +426,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: jobsinks-addressable-resolver
@@ -447,7 +447,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-admin: 'true'
@@ -466,7 +466,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-controller
 rules:
@@ -710,7 +710,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-view: 'true'
   name: knative-eventing-eventpolicy-reader
@@ -730,7 +730,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-job-sink
 rules:
@@ -811,7 +811,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-admin: 'true'
@@ -830,7 +830,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-edit: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-edit: 'true'
@@ -857,7 +857,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-view: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-view: 'true'
@@ -883,7 +883,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-pingsource-mt-adapter
 rules:
@@ -942,7 +942,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-request-reply
 rules:
@@ -998,7 +998,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-sources-controller
 rules:
@@ -1103,7 +1103,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-webhook
 rules:
@@ -1265,7 +1265,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-admin: 'true'
@@ -1284,7 +1284,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-admin: 'true'
@@ -1303,7 +1303,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
   name: knative-sinks-namespaced-admin
@@ -1321,7 +1321,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.kubeflow.org/aggregate-to-kubeflow-admin: 'true'
@@ -1340,7 +1340,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/channelable: 'true'
     kustomize.component: knative
   name: meta-channelable-manipulator
@@ -1369,7 +1369,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: podspecable-binding
 ---
@@ -1379,7 +1379,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: service-addressable-resolver
@@ -1399,7 +1399,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     duck.knative.dev/addressable: 'true'
     kustomize.component: knative
   name: serving-addressable-resolver
@@ -1426,7 +1426,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: source-observer
 ---
@@ -1436,7 +1436,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook
   namespace: knative-eventing
@@ -1455,7 +1455,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller
 roleRef:
@@ -1473,7 +1473,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller-crossnamespace-subscriber
 roleRef:
@@ -1491,7 +1491,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller-manipulator
 roleRef:
@@ -1509,7 +1509,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller-resolver
 roleRef:
@@ -1527,7 +1527,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller-source-observer
 roleRef:
@@ -1545,7 +1545,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-controller-sources-controller
 roleRef:
@@ -1563,7 +1563,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook
 roleRef:
@@ -1581,7 +1581,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook-podspecable-binding
 roleRef:
@@ -1599,7 +1599,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook-resolver
 roleRef:
@@ -1617,7 +1617,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-job-sink
 roleRef:
@@ -1635,7 +1635,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-pingsource-mt-adapter
 roleRef:
@@ -1653,7 +1653,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: knative-eventing-request-reply
 roleRef:
@@ -1675,7 +1675,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: config-br-default-channel
   namespace: knative-eventing
@@ -1698,7 +1698,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: config-br-defaults
   namespace: knative-eventing
@@ -1721,7 +1721,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/config-category: eventing
     knative.dev/config-propagation: original
     kustomize.component: knative
@@ -1807,7 +1807,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: config-leader-election
   namespace: knative-eventing
@@ -1843,7 +1843,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/config-category: eventing
     knative.dev/config-propagation: original
     kustomize.component: knative
@@ -1916,7 +1916,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/config-category: eventing
     knative.dev/config-propagation: original
     kustomize.component: knative
@@ -1948,7 +1948,7 @@ kind: ConfigMap
 metadata:
   annotations:
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/example-checksum: 9185c153
   labels:
     app.kubernetes.io/component: knative-eventing
@@ -1996,7 +1996,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: config-sugar
   namespace: knative-eventing
@@ -2016,7 +2016,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     knative.dev/config-category: eventing
     knative.dev/config-propagation: original
     kustomize.component: knative
@@ -2038,7 +2038,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: default-ch-webhook
   namespace: knative-eventing
@@ -2084,7 +2084,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook-certs
   namespace: knative-eventing
@@ -2095,7 +2095,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     eventing.knative.dev/part-of: request-reply
     kustomize.component: knative
   name: request-reply-keys
@@ -2107,7 +2107,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     role: eventing-webhook
   name: eventing-webhook
@@ -2129,7 +2129,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
     sinks.knative.dev/sink: job-sink
   name: job-sink
@@ -2160,7 +2160,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     eventing.knative.dev/part-of: request-reply
     kustomize.component: knative
   name: request-reply
@@ -2187,7 +2187,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     bindings.knative.dev/exclude: 'true'
     knative.dev/high-availability: 'true'
     kustomize.component: knative
@@ -2206,7 +2206,7 @@ spec:
         app: eventing-controller
         app.kubernetes.io/component: knative-eventing
         app.kubernetes.io/name: knative-eventing
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.1
         kustomize.component: knative
     spec:
       affinity:
@@ -2234,9 +2234,9 @@ spec:
         - name: METRICS_DOMAIN
           value: knative.dev/eventing
         - name: APISERVER_RA_IMAGE
-          value: gcr.io/knative-releases/knative.dev/eventing/cmd/apiserver_receive_adapter@sha256:0c553761a4b6553186bce7e39a5cdb225093e428393c5c4ee0ae724d83169941
+          value: gcr.io/knative-releases/knative.dev/eventing/cmd/apiserver_receive_adapter@sha256:61aa1fa40ea1523d2a97c30648eeec3c97ae0abb568c5b8541fda1f893581791
         - name: AUTH_PROXY_IMAGE
-          value: gcr.io/knative-releases/knative.dev/eventing/cmd/auth_proxy@sha256:4d771d0838a4cd759f0e4ef4c7182ddfe6fa752a9266b706255951a1602e964c
+          value: gcr.io/knative-releases/knative.dev/eventing/cmd/auth_proxy@sha256:db300093c80c4f6a572697195043c93322ffcc100292c1b9d2a3491df5468162
         - name: POD_NAME
           valueFrom:
             fieldRef:
@@ -2286,7 +2286,7 @@ spec:
             configMapKeyRef:
               key: aws-sns-sink
               name: eventing-integrations-images
-        image: gcr.io/knative-releases/knative.dev/eventing/cmd/controller@sha256:2a411f7ce81ebd483071e2b85af99e9ee62a8e8fee049c32a0a52c9ce2819ec4
+        image: gcr.io/knative-releases/knative.dev/eventing/cmd/controller@sha256:7dafb87a262e48f3f1b0059cb96e76278ce875c470a82f437c6ad1c2787761d4
         livenessProbe:
           httpGet:
             path: /health
@@ -2334,7 +2334,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     bindings.knative.dev/exclude: 'true'
     kustomize.component: knative
   name: eventing-webhook
@@ -2353,7 +2353,7 @@ spec:
         app: eventing-webhook
         app.kubernetes.io/component: knative-eventing
         app.kubernetes.io/name: knative-eventing
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.1
         kustomize.component: knative
         role: eventing-webhook
     spec:
@@ -2389,7 +2389,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
-        image: gcr.io/knative-releases/knative.dev/eventing/cmd/webhook@sha256:6537c9764d04372abdef88d576ee44bf718b83b55e5b07375710ea0e215633fe
+        image: gcr.io/knative-releases/knative.dev/eventing/cmd/webhook@sha256:9e1ba3e3680b144dca31c305b09c8068528d337e0df2c5d9e74752338d852ecb
         livenessProbe:
           httpGet:
             httpHeaders:
@@ -2442,7 +2442,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: job-sink
   namespace: knative-eventing
@@ -2459,7 +2459,7 @@ spec:
       labels:
         app.kubernetes.io/component: knative-eventing
         app.kubernetes.io/name: knative-eventing
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.1
         kustomize.component: knative
         sinks.knative.dev/sink: job-sink
     spec:
@@ -2503,7 +2503,7 @@ spec:
           value: '8080'
         - name: INGRESS_PORT_HTTPS
           value: '8443'
-        image: gcr.io/knative-releases/knative.dev/eventing/cmd/jobsink@sha256:d3db25a74681dbc9b13f9e97648e4250a845b78215bcef406eb94d8ca40ebfa1
+        image: gcr.io/knative-releases/knative.dev/eventing/cmd/jobsink@sha256:946a742288e4a0c99a8c4d92c2dbbd9108a9a60b7b1198cbb13af4ab75a6fc6b
         livenessProbe:
           failureThreshold: 3
           httpGet:
@@ -2561,7 +2561,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     bindings.knative.dev/exclude: 'true'
     kustomize.component: knative
   name: pingsource-mt-adapter
@@ -2579,7 +2579,7 @@ spec:
       labels:
         app.kubernetes.io/component: knative-eventing
         app.kubernetes.io/name: knative-eventing
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.1
         eventing.knative.dev/source: ping-source-controller
         kustomize.component: knative
         sources.knative.dev/role: adapter
@@ -2611,7 +2611,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.namespace
-        image: gcr.io/knative-releases/knative.dev/eventing/cmd/mtping@sha256:14aa2fec23011c08c3ed5a9e6db99b171f49a7744685a0a85ed9313dd168c045
+        image: gcr.io/knative-releases/knative.dev/eventing/cmd/mtping@sha256:3add30e91c7d487a5397a84a89a54fea024aa294b7d276e0cd8fd6b915824db6
         livenessProbe:
           httpGet:
             path: /health
@@ -2660,7 +2660,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: request-reply
   namespace: knative-eventing
@@ -2677,7 +2677,7 @@ spec:
       labels:
         app.kubernetes.io/component: knative-eventing
         app.kubernetes.io/name: knative-eventing
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.1
         eventing.knative.dev/part-of: request-reply
         kustomize.component: knative
     spec:
@@ -2701,7 +2701,7 @@ spec:
           value: config-logging
         - name: CONFIG_OBSERVABILITY_NAME
           value: config-observability
-        image: gcr.io/knative-releases/knative.dev/eventing/cmd/requestreply@sha256:e8ed257ac9531472ee59912477481dc811973aeecad5680a900f0062fdf6ce94
+        image: gcr.io/knative-releases/knative.dev/eventing/cmd/requestreply@sha256:99b6f4a8767bae0658879993593d6594ac07b9e65e38cf17541268e4bdb2185a
         name: request-reply
         ports:
         - containerPort: 8080
@@ -2734,7 +2734,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook
   namespace: knative-eventing
@@ -2753,7 +2753,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: eventing-webhook
   namespace: knative-eventing
@@ -2814,7 +2814,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: sinkbindings.webhook.sources.knative.dev
 webhooks:
@@ -2836,7 +2836,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: webhook.eventing.knative.dev
 webhooks:
@@ -2858,7 +2858,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: config.webhook.eventing.knative.dev
 webhooks:
@@ -2886,7 +2886,7 @@ metadata:
   labels:
     app.kubernetes.io/component: knative-eventing
     app.kubernetes.io/name: knative-eventing
-    app.kubernetes.io/version: 1.24.0
+    app.kubernetes.io/version: 1.24.1
     kustomize.component: knative
   name: validation.webhook.eventing.knative.dev
 webhooks:
