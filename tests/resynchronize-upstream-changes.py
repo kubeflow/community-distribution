@@ -94,11 +94,9 @@ def find_upstream_scripts(changed_files: list[Path]) -> set[Path]:
     upstream_scripts = set()
     for changed in changed_files:
         for upstream_path, scripts in path_to_synchronization_script.items():
-            if (
-                changed in scripts
-                or upstream_path in changed.parents
-                or changed == upstream_path
-            ):
+            if changed in scripts:
+                upstream_scripts.add(changed)
+            if changed == upstream_path or upstream_path in changed.parents:
                 upstream_scripts.update(scripts)
     return upstream_scripts
 

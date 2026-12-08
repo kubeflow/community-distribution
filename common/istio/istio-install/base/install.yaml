@@ -7,8 +7,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Cni
@@ -25,8 +25,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-ingressgateway
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istio-ingress-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istio-ingress-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -44,8 +44,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-reader
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: base-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: base-1.32.1
     release: istio
   name: istio-reader-service-account
   namespace: istio-system
@@ -59,8 +59,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod
   namespace: istio-system
@@ -74,8 +74,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Cni
@@ -102,8 +102,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Cni
@@ -135,8 +135,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-reader
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istio-reader-clusterrole-istio-system
 rules:
@@ -250,8 +250,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod-clusterrole-istio-system
 rules:
@@ -495,8 +495,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod-gateway-controller-istio-system
 rules:
@@ -570,8 +570,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Cni
@@ -594,8 +594,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     k8s-app: istio-cni-repair
@@ -620,8 +620,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-reader
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istio-reader-clusterrole-istio-system
 roleRef:
@@ -642,8 +642,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod-clusterrole-istio-system
 roleRef:
@@ -664,8 +664,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod-gateway-controller-istio-system
 roleRef:
@@ -686,8 +686,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     istio: istiod
     istio.io/rev: default
     release: istio
@@ -746,8 +746,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Pilot
@@ -775,7 +775,7 @@ data:
   AMBIENT_IPV6: 'true'
   AMBIENT_RECONCILE_POD_RULES_ON_STARTUP: 'true'
   CHAINED_CNI_PLUGIN: 'true'
-  CURRENT_AGENT_VERSION: 1.32.0
+  CURRENT_AGENT_VERSION: 1.32.1
   ENABLE_AMBIENT_DETECTION_RETRY: 'false'
   EXCLUDE_NAMESPACES: kube-system
   ISTIO_OWNED_CNI_CONFIG: 'false'
@@ -795,8 +795,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Cni
@@ -1561,6 +1561,8 @@ data:
             {{- if eq .Values.global.pilotCertProvider "istiod" }}
             - mountPath: /var/run/secrets/istio
               name: istiod-ca-cert
+            - mountPath: /var/run/secrets/istio/crl
+              name: istio-ca-crl
             {{- end }}
             - mountPath: /var/lib/istio/data
               name: istio-data
@@ -1634,6 +1636,10 @@ data:
               name: {{ .Values.global.trustBundleName | default "istio-ca-root-cert" }}
           {{- end }}
           {{- end }}
+          - name: istio-ca-crl
+            configMap:
+              name: {{ .Values.pilot.crlConfigMapName | default "istio-ca-crl" }}
+              optional: true
           {{- if .Values.global.mountMtlsCerts }}
           # Use the key and cert mounted to /etc/certs/ for the in-cluster mTLS communications.
           - name: istio-certs
@@ -2293,6 +2299,8 @@ data:
                   name: workload-socket
                 - mountPath: /var/run/secrets/istio
                   name: istiod-ca-cert
+                - mountPath: /var/run/secrets/istio/crl
+                  name: istio-ca-crl
                 - mountPath: /var/lib/istio/data
                   name: istio-data
                 - mountPath: /etc/istio/proxy
@@ -2341,6 +2349,10 @@ data:
                 configMap:
                   name: {{ .Values.global.trustBundleName | default "istio-ca-root-cert" }}
               {{- end }}
+              - name: istio-ca-crl
+                configMap:
+                  name: {{ (.Values.pilot).crlConfigMapName | default "istio-ca-crl" }}
+                  optional: true
               {{- if .Values.global.imagePullSecrets }}
               imagePullSecrets:
                 {{- range .Values.global.imagePullSecrets }}
@@ -2695,6 +2707,8 @@ data:
                 {{- if eq .Values.global.pilotCertProvider "istiod" }}
                 - mountPath: /var/run/secrets/istio
                   name: istiod-ca-cert
+                - mountPath: /var/run/secrets/istio/crl
+                  name: istio-ca-crl
                 {{- end }}
                 - mountPath: /var/lib/istio/data
                   name: istio-data
@@ -2753,6 +2767,10 @@ data:
                   name: {{ .Values.global.trustBundleName | default "istio-ca-root-cert" }}
               {{- end }}
               {{- end }}
+              - name: istio-ca-crl
+                configMap:
+                  name: {{ (.Values.pilot).crlConfigMapName | default "istio-ca-crl" }}
+                  optional: true
               {{- if .Values.global.imagePullSecrets }}
               imagePullSecrets:
                 {{- range .Values.global.imagePullSecrets }}
@@ -3577,7 +3595,8 @@ data:
         "sts": {
           "servicePort": 0
         },
-        "tag": "1.32.0",
+        "tag": "1.32.1",
+        "trustBundleName": "",
         "variant": "",
         "waypoint": {
           "affinity": {},
@@ -3623,8 +3642,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Pilot
@@ -3761,7 +3780,8 @@ data:
         "sts": {
           "servicePort": 0
         },
-        "tag": "1.32.0",
+        "tag": "1.32.1",
+        "trustBundleName": "",
         "variant": "",
         "waypoint": {
           "affinity": {},
@@ -3888,7 +3908,7 @@ data:
         "configValidation": true,
         "hub": "docker.io/istio",
         "istioNamespace": "istio-system",
-        "tag": "1.32.0"
+        "tag": "1.32.1"
       },
       "meshConfig": {
         "tcpKeepalive": {
@@ -3918,8 +3938,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Pilot
@@ -3936,8 +3956,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Pilot
@@ -4093,8 +4113,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-cni
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: cni-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: cni-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     k8s-app: istio-cni-node
@@ -4110,7 +4130,7 @@ spec:
     metadata:
       annotations:
         checksum/cni-config:
-          a99362160b281648731870aacdcd7612aa908cd44d6606602f140053106b35bd
+          90a9480c09ee71c67dcc46311f50a8a50284e5bf7dd05775fedbe2e000d7ec8b
         container.apparmor.security.beta.kubernetes.io/install-cni: unconfined
         prometheus.io/path: /metrics
         prometheus.io/port: '15014'
@@ -4121,8 +4141,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istio-cni
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.32.0
-        helm.sh/chart: cni-1.32.0
+        app.kubernetes.io/version: 1.32.1
+        helm.sh/chart: cni-1.32.1
         istio.io/dataplane-mode: none
         k8s-app: istio-cni-node
         sidecar.istio.io/inject: 'false'
@@ -4164,7 +4184,7 @@ spec:
         envFrom:
         - configMapRef:
             name: istio-cni-config
-        image: docker.io/istio/install-cni:1.32.0
+        image: docker.io/istio/install-cni:1.32.1
         name: install-cni
         ports:
         - containerPort: 15014
@@ -4246,8 +4266,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-ingressgateway
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istio-ingress-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istio-ingress-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/dataplane-mode: none
@@ -4279,9 +4299,9 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istio-ingressgateway
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.32.0
+        app.kubernetes.io/version: 1.32.1
         chart: gateways
-        helm.sh/chart: istio-ingress-1.32.0
+        helm.sh/chart: istio-ingress-1.32.1
         heritage: Tiller
         install.operator.istio.io/owning-resource: unknown
         istio: ingressgateway
@@ -4362,7 +4382,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: spec.nodeName
-        image: docker.io/istio/proxyv2:1.32.0
+        image: docker.io/istio/proxyv2:1.32.1
         name: istio-proxy
         ports:
         - containerPort: 15021
@@ -4481,8 +4501,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio: pilot
     istio.io/rev: default
@@ -4510,8 +4530,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istiod
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.32.0
-        helm.sh/chart: istiod-1.32.0
+        app.kubernetes.io/version: 1.32.1
+        helm.sh/chart: istiod-1.32.1
         install.operator.istio.io/owning-resource: unknown
         istio: pilot
         istio.io/dataplane-mode: none
@@ -4562,7 +4582,7 @@ spec:
           value: Kubernetes
         - name: PLATFORM
           value: ''
-        image: docker.io/istio/pilot:1.32.0
+        image: docker.io/istio/pilot:1.32.1
         name: discovery
         ports:
         - containerPort: 8080
@@ -4658,8 +4678,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-ingressgateway
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istio-ingress-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istio-ingress-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: IngressGateways
@@ -4685,8 +4705,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod
   namespace: istio-system
@@ -4732,8 +4752,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-ingressgateway
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istio-ingress-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istio-ingress-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: IngressGateways
@@ -4757,8 +4777,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     release: istio
   name: istiod
   namespace: istio-system
@@ -4780,8 +4800,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-ingressgateway
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istio-ingress-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istio-ingress-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -4813,8 +4833,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio.io/rev: default
     operator.istio.io/component: Pilot
@@ -4846,8 +4866,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istio-ingressgateway
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istio-ingress-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istio-ingress-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -4883,8 +4903,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: istiod
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.32.0
-    helm.sh/chart: istiod-1.32.0
+    app.kubernetes.io/version: 1.32.1
+    helm.sh/chart: istiod-1.32.1
     install.operator.istio.io/owning-resource: unknown
     istio: pilot
     istio.io/rev: default
