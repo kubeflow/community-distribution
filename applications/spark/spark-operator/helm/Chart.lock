@@ -1,6 +1,6 @@
 dependencies:
 - name: spark-operator
   repository: https://kubeflow.github.io/spark-operator
-  version: 2.6.0
-digest: sha256:b47114f78b7edbdf0f3caef573cef6a48e43a5ef2f716edf684a6853f02a2e3d
-generated: "2026-11-11T16:40:15.408436028Z"
+  version: 2.6.1
+digest: sha256:7428fa0efe3dbb821d9c69bc1ec8e6d8615d0938e1e58c01527e91331b4c7768
+generated: "2026-12-09T13:13:27.1785077+01:00"
