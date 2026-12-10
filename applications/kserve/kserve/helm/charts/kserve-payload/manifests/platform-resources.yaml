@@ -1374,7 +1374,7 @@ data:
      # Example
      storageInitializer: |-
        {
-           "image" : "kserve/storage-initializer:v0.22.0-rc0",
+           "image" : "kserve/storage-initializer:v0.22.0-rc1",
            "memoryRequest": "100Mi",
            "memoryLimit": "1Gi",
            "cpuRequest": "100m",
@@ -1390,7 +1390,7 @@ data:
      storageInitializer: |-
        {
            # image contains the default storage initializer image uri.
-           "image" : "kserve/storage-initializer:v0.22.0-rc0",
+           "image" : "kserve/storage-initializer:v0.22.0-rc1",
 
            # memoryRequest is the requests.memory to set for the storage initializer init container.
            "memoryRequest": "100Mi",
@@ -1668,7 +1668,7 @@ data:
      # Example
      logger: |-
        {
-           "image" : "kserve/agent:v0.22.0-rc0",
+           "image" : "kserve/agent:v0.22.0-rc1",
            "memoryRequest": "100Mi",
            "memoryLimit": "1Gi",
            "cpuRequest": "100m",
@@ -1678,7 +1678,7 @@ data:
      logger: |-
        {
            # image contains the default logger image uri.
-           "image" : "kserve/agent:v0.22.0-rc0",
+           "image" : "kserve/agent:v0.22.0-rc1",
 
            # memoryRequest is the requests.memory to set for the logger container.
            "memoryRequest": "100Mi",
@@ -1700,7 +1700,7 @@ data:
      # Example
      batcher: |-
        {
-           "image" : "kserve/agent:v0.22.0-rc0",
+           "image" : "kserve/agent:v0.22.0-rc1",
            "memoryRequest": "1Gi",
            "memoryLimit": "1Gi",
            "cpuRequest": "1",
@@ -1711,7 +1711,7 @@ data:
      batcher: |-
        {
            # image contains the default batcher image uri.
-           "image" : "kserve/agent:v0.22.0-rc0",
+           "image" : "kserve/agent:v0.22.0-rc1",
 
            # memoryRequest is the requests.memory to set for the batcher container.
            "memoryRequest": "1Gi",
@@ -1736,7 +1736,7 @@ data:
      # Example
      agent: |-
        {
-           "image" : "kserve/agent:v0.22.0-rc0",
+           "image" : "kserve/agent:v0.22.0-rc1",
            "memoryRequest": "100Mi",
            "memoryLimit": "1Gi",
            "cpuRequest": "100m",
@@ -1745,7 +1745,7 @@ data:
      agent: |-
        {
            # image contains the default agent image uri.
-           "image" : "kserve/agent:v0.22.0-rc0",
+           "image" : "kserve/agent:v0.22.0-rc1",
 
            # memoryRequest is the requests.memory to set for the agent container.
            "memoryRequest": "100Mi",
@@ -1764,7 +1764,7 @@ data:
      # Example
      router: |-
        {
-           "image" : "kserve/router:v0.22.0-rc0",
+           "image" : "kserve/router:v0.22.0-rc1",
            "memoryRequest": "100Mi",
            "memoryLimit": "1Gi",
            "cpuRequest": "100m",
@@ -1779,7 +1779,7 @@ data:
      router: |-
        {
            # image contains the default router image uri.
-           "image" : "kserve/router:v0.22.0-rc0",
+           "image" : "kserve/router:v0.22.0-rc1",
 
            # memoryRequest is the requests.memory to set for the router container.
            "memoryRequest": "100Mi",
@@ -1887,7 +1887,7 @@ data:
          # jobNamespace specifies the namespace where the download job will be created.
          "jobNamespace": "kserve-localmodel-jobs",
          # defaultJobImage specifies the default image used for the download job.
-         "defaultJobImage" : "kserve/storage-initializer:v0.22.0-rc0",
+         "defaultJobImage" : "kserve/storage-initializer:v0.22.0-rc1",
          # fsGroup is set on per-node download Jobs in jobNamespace. Kubernetes modifies the
          # filesystem group ID on the attached volume.
          "fsGroup": 1000,
@@ -1921,9 +1921,9 @@ data:
          # jobNamespace is the pre-created namespace where kernel cache preparation Jobs are created.
          "jobNamespace": "kserve-kernelcache-jobs",
          # mcvImage is the MCV container image used by cache capture and preparation flows.
-         "mcvImage": "kserve/kserve-mcv:v0.22.0-rc0-minimal",
+         "mcvImage": "kserve/kserve-mcv:v0.22.0-rc1-minimal",
          # prefetchImage is the lightweight helper image used by prefetch Jobs.
-         "prefetchImage": "registry.access.redhat.com/ubi9/ubi-minimal:v0.22.0-rc0",
+         "prefetchImage": "registry.access.redhat.com/ubi9/ubi-minimal:9.9",
          # runtimeImagePrefetch optionally pulls the captured workload's runtime image on each target node.
          "runtimeImagePrefetch": {
            "enabled": false,
@@ -1965,7 +1965,7 @@ data:
        }
   agent: |-
     {
-        "image" : "kserve/agent:v0.22.0-rc0",
+        "image" : "kserve/agent:v0.22.0-rc1",
         "memoryRequest": "100Mi",
         "memoryLimit": "1Gi",
         "cpuRequest": "100m",
@@ -1978,7 +1978,7 @@ data:
     }
   batcher: |-
     {
-        "image" : "kserve/agent:v0.22.0-rc0",
+        "image" : "kserve/agent:v0.22.0-rc1",
         "memoryRequest": "1Gi",
         "memoryLimit": "1Gi",
         "cpuRequest": "1",
@@ -2061,7 +2061,7 @@ data:
     {
       "enabled": false,
       "jobNamespace": "kserve-localmodel-jobs",
-      "defaultJobImage" : "kserve/storage-initializer:v0.22.0-rc0",
+      "defaultJobImage" : "kserve/storage-initializer:v0.22.0-rc1",
       "fsGroup": 1000,
       "sharedPVCImportFSGroup": 1000,
       "jobTTLSecondsAfterFinished": 3600,
@@ -2070,7 +2070,7 @@ data:
     }
   logger: |-
     {
-        "image" : "kserve/agent:v0.22.0-rc0",
+        "image" : "kserve/agent:v0.22.0-rc1",
         "memoryRequest": "100Mi",
         "memoryLimit": "1Gi",
         "cpuRequest": "100m",
@@ -2096,7 +2096,7 @@ data:
     }
   router: |-
     {
-        "image" : "kserve/router:v0.22.0-rc0",
+        "image" : "kserve/router:v0.22.0-rc1",
         "memoryRequest": "100Mi",
         "memoryLimit": "1Gi",
         "cpuRequest": "100m",
@@ -2109,7 +2109,7 @@ data:
     }
   storageInitializer: |-
     {
-        "image" : "kserve/storage-initializer:v0.22.0-rc0",
+        "image" : "kserve/storage-initializer:v0.22.0-rc1",
         "memoryRequest": "100Mi",
         "memoryLimit": "1Gi",
         "cpuRequest": "100m",
@@ -2282,7 +2282,7 @@ spec:
               fieldPath: metadata.namespace
         - name: SECRET_NAME
           value: kserve-webhook-server-cert
-        image: kserve/kserve-controller:v0.22.0-rc0
+        image: kserve/kserve-controller:v0.22.0-rc1
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 5
@@ -2386,7 +2386,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: kserve/kserve-localmodel-controller:v0.22.0-rc0
+        image: kserve/kserve-localmodel-controller:v0.22.0-rc1
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 5
@@ -2476,7 +2476,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: kserve/llmisvc-controller:v0.22.0-rc0
+        image: kserve/llmisvc-controller:v0.22.0-rc1
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 5
@@ -2578,7 +2578,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: spec.nodeName
-        image: kserve/kserve-kernelcachenode-agent:v0.22.0-rc0
+        image: kserve/kserve-kernelcachenode-agent:v0.22.0-rc1
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -2758,7 +2758,7 @@ spec:
     - --model_name={{.Name}}
     - --model_dir=/mnt/models
     - --http_port=8080
-    image: kserve/autogluonserver:v0.22.0-rc0
+    image: kserve/autogluonserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -2799,7 +2799,7 @@ spec:
     env:
     - name: LMCACHE_USE_EXPERIMENTAL
       value: 'True'
-    image: kserve/huggingfaceserver:v0.22.0-rc0
+    image: kserve/huggingfaceserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -2864,7 +2864,7 @@ spec:
       value: /tmp
     - name: HF_HUB_CACHE
       value: /tmp
-    image: kserve/huggingfaceserver:v0.22.0-rc0-gpu
+    image: kserve/huggingfaceserver:v0.22.0-rc1-gpu
     livenessProbe:
       exec:
         command:
@@ -2938,7 +2938,7 @@ spec:
         valueFrom:
           fieldRef:
             fieldPath: metadata.namespace
-      image: kserve/huggingfaceserver:v0.22.0-rc0-gpu
+      image: kserve/huggingfaceserver:v0.22.0-rc1-gpu
       livenessProbe:
         exec:
           command:
@@ -3000,7 +3000,7 @@ spec:
     - --model_dir=/mnt/models
     - --http_port=8080
     - --nthread=1
-    image: kserve/lgbserver:v0.22.0-rc0
+    image: kserve/lgbserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -3138,7 +3138,7 @@ spec:
     - --model_name={{.Name}}
     - --model_dir=/mnt/models
     - --http_port=8080
-    image: kserve/paddleserver:v0.22.0-rc0
+    image: kserve/paddleserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -3178,7 +3178,7 @@ spec:
     - --model_name={{.Name}}
     - --model_dir=/mnt/models
     - --http_port=8080
-    image: kserve/pmmlserver:v0.22.0-rc0
+    image: kserve/pmmlserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -3224,7 +3224,7 @@ spec:
     - --http_port=8080
     - --framework={{.Annotations.modelFormat}}
     - --nthread=1
-    image: kserve/predictiveserver:v0.22.0-rc0
+    image: kserve/predictiveserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -3273,7 +3273,7 @@ spec:
     - --model_name={{.Name}}
     - --model_dir=/mnt/models
     - --http_port=8080
-    image: kserve/sklearnserver:v0.22.0-rc0
+    image: kserve/sklearnserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -3484,7 +3484,7 @@ spec:
       value: /tmp
     - name: VLLM_WORKER_MULTIPROC_METHOD
       value: spawn
-    image: vllm/vllm-openai:v0.22.0-rc0
+    image: vllm/vllm-openai:v0.31.0
     name: kserve-container
     readinessProbe:
       failureThreshold: 3
@@ -3546,7 +3546,7 @@ spec:
     - --model_dir=/mnt/models
     - --http_port=8080
     - --nthread=1
-    image: kserve/xgbserver:v0.22.0-rc0
+    image: kserve/xgbserver:v0.22.0-rc1
     name: kserve-container
     resources:
       limits:
@@ -3577,7 +3577,7 @@ metadata:
   name: default
 spec:
   container:
-    image: kserve/storage-initializer:v0.22.0-rc0
+    image: kserve/storage-initializer:v0.22.0-rc1
     imagePullPolicy: IfNotPresent
     name: storage-initializer
     resources:
