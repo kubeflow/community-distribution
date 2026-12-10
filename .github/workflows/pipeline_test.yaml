@@ -16,6 +16,8 @@ on:
     - tests/pipeline*
     - tests/kubeflow_profile_install.sh
     - tests/PSS_enable.sh
+    - tests/swfs_namespace_isolation_test.sh
+    - tests/s3_helper_test.py
 
 permissions:
   contents: read
