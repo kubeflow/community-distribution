@@ -2,7 +2,7 @@ apiVersion: v2
 name: knative-serving
 description: Knative Serving with Kubeflow Istio integration
 version: 0.1.0
-appVersion: "1.24.0"
+appVersion: "1.24.1"
 keywords:
   - knative
   - serving
@@ -14,4 +14,4 @@ sources:
   - https://github.com/knative-extensions/net-istio
 annotations:
   licenses: Apache-2.0
-  kubeflow.org/queue-proxy-image: gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:acbd28666cc7eef7f9a3ed2495fb6d9e8fac1180b35a9f22246e3bb69c87a891
+  kubeflow.org/queue-proxy-image: gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:40d4c7a8a6eed0560778867bf61d3d92f68a38cb0197effe9d5b8c870609f3e9
