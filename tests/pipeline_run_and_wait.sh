@@ -5,7 +5,7 @@ POD_NAME="${1:?A pod name is required}"
 KF_PROFILE="${2:-kubeflow-user-example-com}"
 
 kubectl -n "${KF_PROFILE}" exec "${POD_NAME}" -- \
-  python -m pip install "kfp==2.18.2" "kfp-kubernetes==2.18.2"
+  python -m pip install "kfp==2.18.3" "kfp-kubernetes==2.18.3"
 
 kubectl -n "${KF_PROFILE}" cp \
   ./tests/pipeline_run_and_wait.py \
