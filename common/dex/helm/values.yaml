@@ -54,6 +54,27 @@ config:
   # -- OAuth client redirect URI.
   redirectURI: /oauth2/callback
 
+sessions:
+  # -- Revoke the Dex refresh token when a user signs out. Turns on the
+  # experimental Dex sessions (DEX_SESSIONS_ENABLED) and binds the refresh tokens
+  # of the OAuth2 Proxy client to the Dex browser session, so Dex deletes them at
+  # /dex/logout. Also set centralDashboard.logoutUrl in the dashboard chart to
+  # /oauth2/sign_out?rd=%2Fdex%2Flogout, so the logout button reaches Dex. With
+  # sessions, Dex refreshes from the claims of the last login instead of asking
+  # the connector, so group changes in an upstream identity provider apply only
+  # at the next login. See common/dex/components/session-bound-refresh-tokens.
+  enabled: false
+  # -- Maximum Dex session age. Empty follows config.refreshTokenAbsoluteLifetime;
+  # a shorter value ends the Kubeflow login earlier.
+  absoluteLifetime: ""
+  # -- Idle limit of the Dex session. A refresh does not count as use, so a value
+  # below the refresh token lifetime ends every login after it. Empty follows
+  # config.refreshTokenAbsoluteLifetime.
+  validIfNotUsedFor: ""
+  # -- Keep the dex_session cookie for absoluteLifetime instead of until the
+  # browser closes. Sign-out finds the session only through this cookie.
+  rememberMeCheckedByDefault: true
+
 oidcClient:
   # -- OAuth client ID used by oauth2-proxy.
   id: kubeflow-oidc-authservice

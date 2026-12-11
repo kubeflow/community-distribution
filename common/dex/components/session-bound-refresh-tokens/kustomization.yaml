@@ -1,0 +1,35 @@
+# Revokes the Dex refresh token when a user signs out of Kubeflow.
+# Dex v2.46.1 offers this only behind its experimental DEX_SESSIONS_ENABLED
+# feature flag, so the component is optional; see README.md for what it changes
+# and the trade-offs before you enable it.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+- path: config-map.yaml
+  target:
+    version: v1
+    kind: ConfigMap
+    name: dex
+    namespace: auth
+- path: dex-deployment.yaml
+  target:
+    group: apps
+    version: v1
+    kind: Deployment
+    name: dex
+    namespace: auth
+- path: dashboard-deployment.yaml
+  target:
+    group: apps
+    version: v1
+    kind: Deployment
+    name: dashboard
+    namespace: kubeflow
+- path: oauth2-proxy-deployment.yaml
+  target:
+    group: apps
+    version: v1
+    kind: Deployment
+    name: oauth2-proxy
+    namespace: oauth2-proxy

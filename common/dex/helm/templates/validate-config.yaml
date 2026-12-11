@@ -35,6 +35,12 @@ database nor a connector. Reject anything but a real boolean first.
 {{- if and (not .Values.config.enablePasswordDB) (not .Values.config.connectors) }}
 {{- fail "config.enablePasswordDB is false and config.connectors is empty, so Dex would have no way to authenticate anyone; configure a connector or keep the password database enabled" }}
 {{- end }}
+{{- if not (kindIs "bool" .Values.sessions.enabled) }}
+{{- fail (printf "sessions.enabled must be a boolean, true or false without quotes; got %s" (kindOf .Values.sessions.enabled)) }}
+{{- end }}
+{{- if not (kindIs "bool" .Values.sessions.rememberMeCheckedByDefault) }}
+{{- fail (printf "sessions.rememberMeCheckedByDefault must be a boolean, true or false without quotes; got %s" (kindOf .Values.sessions.rememberMeCheckedByDefault)) }}
+{{- end }}
 {{- if not (kindIs "slice" .Values.extraEnvironmentSecrets) }}
 {{- fail (printf "extraEnvironmentSecrets must be a list of Secret names; got %s" (kindOf .Values.extraEnvironmentSecrets)) }}
 {{- end }}
