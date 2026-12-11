@@ -45,4 +45,21 @@ spec:
       service.istio.io/canonical-name: trainer
   policyTypes:
   - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: trainer-status-server
+  namespace: kubeflow-system
+spec:
+  ingress:
+  - ports:
+    - port: 10443
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: manager
+      app.kubernetes.io/name: trainer
+  policyTypes:
+  - Ingress
 {{ end }}
