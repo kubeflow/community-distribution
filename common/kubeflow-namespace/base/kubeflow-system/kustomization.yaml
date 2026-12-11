@@ -6,3 +6,4 @@ resources:
 - default-allow-same-namespace.yaml
 - jobset-webhook.yaml
 - trainer-webhook.yaml
+- trainer-status-server.yaml
