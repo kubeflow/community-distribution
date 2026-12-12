@@ -10,6 +10,12 @@ kubectl get validatingwebhookconfiguration jobset-validating-webhook-configurati
 kubectl wait --for=condition=Available deployment/jobset-controller-manager -n kubeflow-system --timeout=120s
 kubectl wait --for=condition=Ready pod -l control-plane=controller-manager -n kubeflow-system --timeout=60s
 
+# Trainer 2.4 disables the status server by default. Trainer 2.5 enables it, so remove this
+# patch with that update. The training function in trainer_test.py reports to the status server.
+kubectl patch deployment kubeflow-trainer-controller-manager -n kubeflow-system --type=json \
+    --patch='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--feature-gates=TrainJobStatus=true"}]'
+kubectl rollout status deployment/kubeflow-trainer-controller-manager -n kubeflow-system --timeout=120s
+
 sleep 10
 kubectl get endpoints jobset-webhook-service -n kubeflow-system
 
