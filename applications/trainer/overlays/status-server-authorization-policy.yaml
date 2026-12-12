@@ -1,0 +1,19 @@
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: trainer-status-server
+spec:
+  action: ALLOW
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: trainer
+      app.kubernetes.io/component: manager
+  # Training pods in the profile namespaces report progress and metrics to the Trainer status
+  # server, which authenticates every request with a service account token for a single TrainJob.
+  # Excluding the port from the sidecar, as for the webhook, does not work here: training pods with
+  # a sidecar send mutual TLS, which the sidecar of the controller must terminate.
+  rules:
+  - to:
+    - operation:
+        ports:
+        - "10443"
