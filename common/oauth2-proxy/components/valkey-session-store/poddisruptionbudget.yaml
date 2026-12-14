@@ -1,0 +1,11 @@
+# Sentinel needs two of the three pods to agree on a failover.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: oauth2-proxy-valkey
+  namespace: oauth2-proxy
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: oauth2-proxy-valkey

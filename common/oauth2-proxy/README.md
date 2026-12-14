@@ -24,9 +24,11 @@ Simultaneous logins for one account can fail with HTTP 500 at `/oauth2/callback`
 
 OAuth2 Proxy splits a session cookie above 4 KB into numbered parts and, when reading a request, prefers an unsplit cookie if one is present. A session that grows past 4 KB on a refresh, for example after the user joins more groups, leaves the old unsplit cookie beside the new parts, and the browser is served from the old cookie until its refresh token leaves the 60-second reuse interval; OAuth2 Proxy then clears every part and the user logs in again ([oauth2-proxy#3486](https://github.com/oauth2-proxy/oauth2-proxy/issues/3486), fix proposed in [oauth2-proxy#3491](https://github.com/oauth2-proxy/oauth2-proxy/pull/3491)). The Redis session store is not affected.
 
+The optional component [`components/valkey-session-store`](components/valkey-session-store/README.md) keeps the sessions in three Valkey pods supervised by Valkey Sentinel instead of the cookie. OAuth2 Proxy then serializes refreshes, the cookie from the login keeps working after a refresh, and sign-out deletes the session, so a copy of the cookie is refused.
+
 The [Dex and OAuth2 Proxy workflow](../../.github/workflows/dex_oauth2-proxy_test.yaml) verifies refresh and reuse-window behavior with `tests/dex_session_refresh_test.py`, using an ID token lifetime of one minute.
 
-Both Dex and OAuth2 Proxy read their configuration once at start, and their ConfigMaps keep their names with Kustomize and with Helm, so an installation upgraded in place keeps the previous lifetimes until the deployments are restarted: `kubectl -n auth rollout restart deployment/dex` and `kubectl -n oauth2-proxy rollout restart deployment/oauth2-proxy`. Existing sessions survive the restart, because OAuth2 Proxy keeps them in the cookie and Dex keeps refresh tokens and signing keys in Kubernetes storage.
+Both Dex and OAuth2 Proxy read their configuration once at start, and their ConfigMaps keep their names with Kustomize and with Helm, so an installation upgraded in place keeps the previous lifetimes until the deployments are restarted: `kubectl -n auth rollout restart deployment/dex` and `kubectl -n oauth2-proxy rollout restart deployment/oauth2-proxy`. Existing sessions survive the restart, because OAuth2 Proxy keeps them in the cookie, or in Valkey with the session store above, and Dex keeps refresh tokens and signing keys in Kubernetes storage.
 
 ## Kubeflow Pipelines User and M2M Authentication and Authorization
 

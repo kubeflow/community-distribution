@@ -1,0 +1,30 @@
+# Command line flags take precedence over oauth2_proxy.cfg. OAuth2 Proxy asks the
+# Sentinels for the current primary and follows it after a failover.
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --session-store-type=redis
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --redis-use-sentinel=true
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --redis-sentinel-master-name=kubeflow-sessions
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --redis-sentinel-connection-urls=redis://oauth2-proxy-valkey-0.oauth2-proxy-valkey.oauth2-proxy.svc:26379,redis://oauth2-proxy-valkey-1.oauth2-proxy-valkey.oauth2-proxy.svc:26379,redis://oauth2-proxy-valkey-2.oauth2-proxy-valkey.oauth2-proxy.svc:26379
+- op: add
+  path: /spec/template/spec/containers/0/env/-
+  value:
+    name: OAUTH2_PROXY_REDIS_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: oauth2-proxy-valkey
+        key: password
+- op: add
+  path: /spec/template/spec/containers/0/env/-
+  value:
+    name: OAUTH2_PROXY_REDIS_SENTINEL_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: oauth2-proxy-valkey
+        key: password

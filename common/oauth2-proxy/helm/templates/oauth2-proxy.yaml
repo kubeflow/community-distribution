@@ -85,6 +85,12 @@ spec:
       {{- if and (ne .Values.session.cookieRefresh nil) (ne (toString .Values.session.cookieRefresh) "") }}
         - --cookie-refresh={{ .Values.session.cookieRefresh }}
 {{- end }}
+{{- if .Values.sessionStore.valkey.enabled }}
+        - --session-store-type=redis
+        - --redis-use-sentinel=true
+        - --redis-sentinel-master-name=kubeflow-sessions
+        - --redis-sentinel-connection-urls=redis://oauth2-proxy-valkey-0.oauth2-proxy-valkey.oauth2-proxy.svc:26379,redis://oauth2-proxy-valkey-1.oauth2-proxy-valkey.oauth2-proxy.svc:26379,redis://oauth2-proxy-valkey-2.oauth2-proxy-valkey.oauth2-proxy.svc:26379
+{{- end }}
         env:
         - name: OAUTH2_PROXY_CLIENT_ID
           valueFrom:
@@ -121,6 +127,18 @@ spec:
             configMapKeyRef:
               key: EXTRA_JWT_ISSUERS
               name: oauth2-proxy-parameters
+{{- if .Values.sessionStore.valkey.enabled }}
+        - name: OAUTH2_PROXY_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: oauth2-proxy-valkey
+        - name: OAUTH2_PROXY_REDIS_SENTINEL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: oauth2-proxy-valkey
+{{- end }}
         image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
         livenessProbe:
           httpGet:
