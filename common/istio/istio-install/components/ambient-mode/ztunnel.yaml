@@ -89,7 +89,7 @@ spec:
           valueFrom:
             resourceFieldRef:
               resource: limits.cpu
-        image: gcr.io/istio-release/ztunnel:1.28.0
+        image: docker.io/istio/ztunnel:1.28.0
         name: istio-proxy
         ports:
         - containerPort: 15020
