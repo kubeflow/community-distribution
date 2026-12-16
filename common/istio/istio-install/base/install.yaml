@@ -2782,7 +2782,7 @@ data:
           }
         },
         "externalIstiod": false,
-        "hub": "gcr.io/istio-release",
+        "hub": "docker.io/istio",
         "imagePullPolicy": "",
         "imagePullSecrets": [],
         "istioNamespace": "istio-system",
@@ -2959,7 +2959,7 @@ data:
           }
         },
         "externalIstiod": false,
-        "hub": "gcr.io/istio-release",
+        "hub": "docker.io/istio",
         "imagePullPolicy": "",
         "imagePullSecrets": [],
         "istioNamespace": "istio-system",
@@ -3146,7 +3146,7 @@ data:
       },
       "global": {
         "configValidation": true,
-        "hub": "gcr.io/istio-release",
+        "hub": "docker.io/istio",
         "istioNamespace": "istio-system",
         "tag": "1.26.1"
       },
@@ -3425,7 +3425,7 @@ spec:
         envFrom:
         - configMapRef:
             name: istio-cni-config
-        image: gcr.io/istio-release/install-cni:1.26.1
+        image: docker.io/istio/install-cni:1.26.1
         name: install-cni
         ports:
         - containerPort: 15014
@@ -3622,7 +3622,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: spec.nodeName
-        image: gcr.io/istio-release/proxyv2:1.26.1
+        image: docker.io/istio/proxyv2:1.26.1
         name: istio-proxy
         ports:
         - containerPort: 15021
@@ -3832,7 +3832,7 @@ spec:
               resource: limits.cpu
         - name: PLATFORM
           value: ''
-        image: gcr.io/istio-release/pilot:1.26.1
+        image: docker.io/istio/pilot:1.26.1
         name: discovery
         ports:
         - containerPort: 8080
