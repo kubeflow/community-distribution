@@ -144,7 +144,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: spec.nodeName
-        image: gcr.io/istio-release/proxyv2:1.28.0
+        image: docker.io/istio/proxyv2:1.28.0
         name: istio-proxy
         ports:
         - containerPort: 15020
