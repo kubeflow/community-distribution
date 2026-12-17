@@ -1,0 +1,22 @@
+# Trainer creates a search algorithm pod for every OptimizationJob in the namespace of the job, and
+# its controller asks that pod for the hyperparameters of the next trials. A policy in the root
+# namespace applies to the selected pods in all profile namespaces.
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: trainer-search-algorithm
+  namespace: istio-system
+spec:
+  action: ALLOW
+  selector:
+    matchLabels:
+      trainer.kubeflow.org/optimization-job-component: search-algorithm
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/kubeflow-system/sa/kubeflow-trainer-controller-manager
+    to:
+    - operation:
+        ports:
+        - "6789"

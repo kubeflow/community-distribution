@@ -4783,6 +4783,20 @@ spec:
 apiVersion: networking.istio.io/v1
 kind: Sidecar
 metadata:
+  name: trainer-controller-manager-exception
+  namespace: kubeflow-system
+spec:
+  egress:
+  - hosts:
+    - '*/*'
+  workloadSelector:
+    labels:
+      app.kubernetes.io/component: manager
+      app.kubernetes.io/name: trainer
+---
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
   name: ml-pipeline-ui-exception
   namespace: kubeflow
 spec:
@@ -4845,6 +4859,26 @@ spec:
     matchLabels:
       app: istio-ingressgateway
       istio: ingressgateway
+---
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: trainer-search-algorithm
+  namespace: istio-system
+spec:
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/kubeflow-system/sa/kubeflow-trainer-controller-manager
+    to:
+    - operation:
+        ports:
+        - "6789"
+  selector:
+    matchLabels:
+      trainer.kubeflow.org/optimization-job-component: search-algorithm
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingWebhookConfiguration

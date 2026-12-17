@@ -38,3 +38,17 @@ spec:
   egress:
   - hosts:
     - "*/*" # The ml-pipeline-ui pods need mtls access for all artifact-proxy pods in kubeflow-pipeline enabled namespaces
+---
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: trainer-controller-manager-exception
+  namespace: kubeflow-system
+spec:
+  workloadSelector:
+    labels:
+      app.kubernetes.io/name: trainer
+      app.kubernetes.io/component: manager
+  egress:
+  - hosts:
+    - "*/*" # The Trainer controller needs mTLS access to the OptimizationJob search algorithm pods in all profile namespaces
