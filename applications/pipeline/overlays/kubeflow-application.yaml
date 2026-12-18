@@ -8,8 +8,9 @@
 # "no-tag") with this version. Without this resource the backend returns
 # "unknown" and the dashboard keeps displaying "no-tag".
 #
-# This requires the applications.app.k8s.io CustomResourceDefinition. This overlay
-# pulls it in via ../upstream/third-party/application/cluster-scoped.
+# The distribution supplies application-crd.yaml independently of Pipelines.
+# Source: https://github.com/kubeflow/pipelines/blob/2.18.3/manifests/kustomize/third-party/application/cluster-scoped/application-crd.yaml
+# The dashboard reads this object directly and needs no Application controller.
 # The dashboard Role already grants get/list/watch on applications.
 apiVersion: app.k8s.io/v1beta1
 kind: Application
