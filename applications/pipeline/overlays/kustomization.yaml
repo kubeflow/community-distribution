@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
 - ../upstream/env/cert-manager/platform-agnostic-multi-user
-- ../upstream/third-party/application/cluster-scoped
+- application-crd.yaml
 - kubeflow-application.yaml
 
 patches:
