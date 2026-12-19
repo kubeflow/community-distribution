@@ -54,6 +54,9 @@ resources:
 # - ../common/oauth2-proxy/overlays/m2m-dex-and-eks   # for EKS clusters (NOTE: requires you to configure the issuer, see overlay)
 # Dex
 - ../common/dex/overlays/oauth2-proxy
+# To keep the OAuth2 Proxy sessions in Valkey instead of the browser cookie, add
+# the component ../common/oauth2-proxy/components/valkey-session-store under
+# `components:`; see its README.md.
 # KNative
 - ../common/knative/knative-serving/overlays/gateways
 # Uncomment the following line if `knative-eventing` is required

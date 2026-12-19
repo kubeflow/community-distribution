@@ -7,6 +7,11 @@ credentials:
   clientSecret: REPLACE_ME_CLIENT_SECRET
   # -- Cookie secret used by oauth2-proxy.
   cookieSecret: REPLACE_ME_COOKIE_SECRET
+  # -- Password of the Valkey session store, used only with
+  # sessionStore.valkey.enabled. Letters, digits and "._~+/=-" only, because it
+  # is written into the Valkey configuration. Generate one with
+  # openssl rand -hex 32.
+  valkeyPassword: REPLACE_ME_VALKEY_PASSWORD
 
 parameters:
   # -- Configure oauth2-proxy cookie secure behavior.
@@ -28,6 +33,13 @@ session:
   # stay below config.idTokenLifetime in the dex chart (1h by default), or Istio
   # rejects requests once the ID token expires. Example: 29m for a 30m lifetime.
   cookieRefresh: ""
+
+sessionStore:
+  valkey:
+    # -- Keep the sessions in three Valkey pods without persistence, supervised
+    # by Valkey Sentinel, instead of the browser cookie. See
+    # common/oauth2-proxy/components/valkey-session-store/README.md.
+    enabled: false
 
 networkPolicies:
   # -- Render oauth2-proxy namespace NetworkPolicies.

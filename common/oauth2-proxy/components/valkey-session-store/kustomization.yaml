@@ -1,0 +1,37 @@
+# Keeps the OAuth2 Proxy sessions in Valkey instead of the browser cookie.
+# Three Valkey pods without persistence, supervised by Valkey Sentinel, keep the
+# sessions while one pod is down; see README.md.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+- service.yaml
+- statefulset.yaml
+- poddisruptionbudget.yaml
+
+# Fixed names, as in the Helm chart and the OAuth2 Proxy base.
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+- name: oauth2-proxy-valkey
+  namespace: oauth2-proxy
+  files:
+  - valkey.sh
+
+secretGenerator:
+- name: oauth2-proxy-valkey
+  namespace: oauth2-proxy
+  type: Opaque
+  literals:
+  # Replace this example password in production.
+  - password=qeXWH722vY3cQaAz3Zh4meee30nllFlP
+
+patches:
+- path: oauth2-proxy-deployment.yaml
+  target:
+    group: apps
+    version: v1
+    kind: Deployment
+    name: oauth2-proxy
+    namespace: oauth2-proxy

@@ -14,6 +14,9 @@ on:
     - tests/istio*
     - tests/dex_login_test.py
     - tests/dex_session_refresh_test.py
+    - tests/oauth2_proxy_valkey_session_store_failover_test.py
+    - tests/oauth2-proxy-valkey-session-store/**
+    - tests/oauth2-proxy_valkey_session_store_install.sh
     - tests/cert_manager_install.sh
     - tests/dashboard_install.sh
     - tests/multi_tenancy_install.sh
@@ -98,6 +101,12 @@ jobs:
     - name: Test session refresh
       run: python3 tests/dex_session_refresh_test.py
 
+    - name: Keep the sessions in Valkey
+      run: ./tests/oauth2-proxy_valkey_session_store_install.sh
+
+    - name: Test the Valkey session store
+      run: python3 tests/oauth2_proxy_valkey_session_store_failover_test.py
+
     - name: Collect Logs on Failure
       if: failure()
       # kubectl has no request timeout by default, so bound this step and
@@ -110,7 +119,7 @@ jobs:
         for namespace in kubeflow istio-system cert-manager auth oauth2-proxy kubeflow-user-example-com; do
             kubectl describe pods -n $namespace > logs/$namespace-pods.txt
             for pod in $(kubectl get pods -n $namespace -o jsonpath='{.items[*].metadata.name}'); do
-                kubectl logs -n $namespace $pod --tail=100 > logs/$namespace-$pod.txt 2>&1 || true
+                kubectl logs -n $namespace $pod --all-containers --tail=100 > logs/$namespace-$pod.txt 2>&1 || true
             done
         done
 
