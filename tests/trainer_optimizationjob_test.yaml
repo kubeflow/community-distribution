@@ -2,7 +2,7 @@ apiVersion: trainer.kubeflow.org/v1alpha1
 kind: OptimizationJob
 metadata:
   namespace: kubeflow-user-example-com
-  name: search
+  generateName: search-
 spec:
   numTrials: 2
   parallelTrials: 2

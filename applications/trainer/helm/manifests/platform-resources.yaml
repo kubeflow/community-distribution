@@ -1046,6 +1046,20 @@ spec:
           defaultMode: 420
           secretName: kubeflow-trainer-webhook-cert
 ---
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: trainer-controller-manager-exception
+  namespace: kubeflow-system
+spec:
+  egress:
+  - hosts:
+    - '*/*'
+  workloadSelector:
+    labels:
+      app.kubernetes.io/component: manager
+      app.kubernetes.io/name: trainer
+---
 apiVersion: security.istio.io/v1beta1
 kind: AuthorizationPolicy
 metadata:

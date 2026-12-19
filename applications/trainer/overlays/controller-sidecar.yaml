@@ -1,0 +1,16 @@
+# The Trainer controller calls the OptimizationJob search algorithm pods in all profile namespaces.
+# Without this exception, the default Sidecar in istio-system prunes those namespaces from the egress
+# of the controller, so its calls carry no mesh identity that an AuthorizationPolicy could match.
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: trainer-controller-manager-exception
+  namespace: kubeflow-system
+spec:
+  workloadSelector:
+    labels:
+      app.kubernetes.io/name: trainer
+      app.kubernetes.io/component: manager
+  egress:
+  - hosts:
+    - "*/*"
