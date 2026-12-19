@@ -9,6 +9,7 @@ resources:
 - deny_all_authorizationpolicy.yaml
 - gateway.yaml
 - sidecar-prune-egress.yaml
+- trainer_search_algorithm_authorizationpolicy.yaml
 
 patches:
 - path: patches/service.yaml
