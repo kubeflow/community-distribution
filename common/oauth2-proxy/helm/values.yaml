@@ -28,6 +28,12 @@ session:
   # stay below config.idTokenLifetime in the dex chart (1h by default), or Istio
   # rejects requests once the ID token expires. Example: 29m for a 30m lifetime.
   cookieRefresh: ""
+  # -- Set to true together with sessions.enabled in the dex chart. With Dex
+  # sessions, Dex answers prompt=none with login_required when the browser has
+  # no Dex session yet, so oauth2-proxy then sends neither prompt nor
+  # approval_prompt=force (which would show the Dex approval screen at every
+  # login).
+  dexSessionsEnabled: false
 
 networkPolicies:
   # -- Render oauth2-proxy namespace NetworkPolicies.

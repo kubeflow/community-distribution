@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dex
+spec:
+  template:
+    spec:
+      containers:
+      - name: dex
+        env:
+        # Dex refuses the sessions block in its configuration without this flag.
+        - name: DEX_SESSIONS_ENABLED
+          value: "true"

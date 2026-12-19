@@ -19,6 +19,12 @@ data:
       refreshTokens:
         absoluteLifetime: {{ .Values.config.refreshTokenAbsoluteLifetime | quote }}
         reuseInterval: {{ .Values.config.refreshTokenReuseInterval | quote }}
+{{- if .Values.sessions.enabled }}
+    sessions:
+      absoluteLifetime: {{ .Values.sessions.absoluteLifetime | default .Values.config.refreshTokenAbsoluteLifetime | quote }}
+      validIfNotUsedFor: {{ .Values.sessions.validIfNotUsedFor | default .Values.config.refreshTokenAbsoluteLifetime | quote }}
+      rememberMeCheckedByDefault: {{ .Values.sessions.rememberMeCheckedByDefault }}
+{{- end }}
     enablePasswordDB: {{ .Values.config.enablePasswordDB }}
 {{- if .Values.config.enablePasswordDB }}
     staticPasswords:
@@ -33,6 +39,9 @@ data:
       redirectURIs: [{{ .Values.config.redirectURI | quote }}]
       name: 'Dex Login Application'
       secretEnv: OIDC_CLIENT_SECRET
+{{- if .Values.sessions.enabled }}
+      refreshTokenLifetime: session
+{{- end }}
 {{- with .Values.config.connectors }}
     connectors:
 {{ toYaml . | indent 4 }}

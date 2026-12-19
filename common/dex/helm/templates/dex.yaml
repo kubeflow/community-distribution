@@ -51,6 +51,10 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
+{{- if .Values.sessions.enabled }}
+        - name: DEX_SESSIONS_ENABLED
+          value: "true"
+{{- end }}
         envFrom:
         - secretRef:
             name: dex-oidc-client
