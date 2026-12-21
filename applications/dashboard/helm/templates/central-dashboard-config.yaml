@@ -1,5 +1,6 @@
 {{- if eq .Values.scenario "platform" }}
 {{- $parameters := dict
+  "KUBEFLOW_VERSION" (.Values.centralDashboard.kubeflowVersion | toString)
   "COLLECT_METRICS" (.Values.centralDashboard.collectMetrics | toString)
   "REGISTRATION_FLOW" (.Values.centralDashboard.registrationFlow | toString)
   "USERID_HEADER" (.Values.identity.userIdHeader | toString)

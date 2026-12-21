@@ -87,32 +87,6 @@ def load_generator_module():
     return generator_module
 
 
-class DashboardVersionTest(unittest.TestCase):
-    def test_overlay_supplies_the_application_definition_without_pipelines(self):
-        with tempfile.TemporaryDirectory() as directory:
-            overlay = Path(directory) / PLATFORM_DATABASE_KUSTOMIZE_PATH
-            shutil.copytree(REPOSITORY_ROOT / PLATFORM_DATABASE_KUSTOMIZE_PATH, overlay)
-            # Supply only the ConfigMap patched by the overlay, without any CRDs.
-            base = (
-                overlay.parent
-                / "upstream/env/cert-manager/platform-agnostic-multi-user"
-            )
-            base.mkdir(parents=True)
-            (base / "kustomization.yaml").write_text("resources: [config.yaml]\n")
-            (base / "config.yaml").write_text(
-                "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: pipeline-install-config\n"
-            )
-            resources = load_generator_module().render_kustomize_path(
-                Path(directory), PLATFORM_DATABASE_KUSTOMIZE_PATH, "kustomize"
-            )
-
-        identities = [(item["kind"], item["metadata"]["name"]) for item in resources]
-        self.assertEqual(
-            identities.count(("CustomResourceDefinition", "applications.app.k8s.io")), 1
-        )
-        self.assertIn(("Application", "kubeflow"), identities)
-
-
 class ResourceIdentityTest(unittest.TestCase):
     def test_resource_identity_includes_namespace_and_rejects_missing_name(self):
         generator_module = load_generator_module()

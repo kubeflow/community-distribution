@@ -12,3 +12,9 @@ patches:
     target:
       kind: ConfigMap
       name: dashboard-config
+
+configMapGenerator:
+- name: dashboard-parameters
+  behavior: merge
+  literals:
+  - KUBEFLOW_VERSION=26.10.0

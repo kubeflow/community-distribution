@@ -3,8 +3,6 @@ kind: Kustomization
 
 resources:
 - ../upstream/env/cert-manager/platform-agnostic-multi-user
-- application-crd.yaml
-- kubeflow-application.yaml
 
 patches:
 - path: pipeline-install-config-securitycontext.yaml

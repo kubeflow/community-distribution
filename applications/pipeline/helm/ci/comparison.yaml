@@ -14,7 +14,6 @@ retainedCustomResourceDefinitions:
     custom resource objects that the release renders are deleted. Database
     records and stored artifacts are not protected by the annotation.
   names:
-  - applications.app.k8s.io
   - clusterworkflowtemplates.argoproj.io
   - compositecontrollers.metacontroller.k8s.io
   - controllerrevisions.metacontroller.k8s.io

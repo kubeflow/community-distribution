@@ -80,6 +80,13 @@ waits for every Deployment of the release. The scenario argument is required.
 
 ## Upgrade
 
+Before upgrading an older database release, check `helm get manifest` and
+`kubectl get crd applications.app.k8s.io -o yaml` if the release installed that CRD.
+Verify `helm.sh/resource-policy: keep` on both the stored and live definition.
+Stop if protection is missing. The new release omits the shared definition
+and retires the `kubeflow` version marker. Verify that the marker has no
+dependents. For GitOps, [protect the CRD before changing revisions](../../../README.md#protect-the-shared-application-crd).
+
 Pipelines 2.18.2 includes a Job that initializes a shared TensorBoard signing
 key in `Secret/ml-pipeline-ui-tensorboard-proxy`. The user interface requires
 that key and uses the `Recreate` deployment strategy: first adoption briefly
@@ -149,12 +156,10 @@ records.
 
 The CustomResourceDefinitions carry `helm.sh/resource-policy: keep`, so
 `helm uninstall` retains the definitions installed by the selected scenario
-(14 for `platform-database`, 15 for `platform-k8s-native`), and a later
-installation of the same scenario adopts them. Custom resource objects of those
-kinds that the release does not render remain, for example the `Workflow`
-objects of pipeline runs in a profile namespace. The two custom resource
-objects that the release renders, `Application/kubeflow` and
-`DecoratorController/kubeflow-pipelines-profile-controller`, are deleted.
+and a later installation of the same scenario adopts them. Custom resource
+objects of those kinds that the release does not render remain, for example the `Workflow`
+objects of pipeline runs in a profile namespace. The release deletes its
+`DecoratorController/kubeflow-pipelines-profile-controller` object.
 Database records and stored artifacts are not protected by that annotation.
 
 Objects that the release does not render also remain after `helm uninstall`:

@@ -547,6 +547,8 @@ With the required packages, such as _passlib_, installed, running the command lo
 
 ## Upgrading and Extending
 
+> **Before upgrading a database-backed Pipelines installation**, [protect the shared Application CRD](#protect-the-shared-application-crd) before switching revisions or enabling pruning.
+
 For modifications and in-place upgrades of the Kubeflow platform, we provide a rough description for advanced users:
 
 - Never edit the manifests directly; use Kustomize overlays and [components](https://github.com/kubernetes-sigs/kustomize/blob/master/examples/components.md) on top of the [example.yaml](https://github.com/kubeflow/community-distribution/blob/master/example/kustomization.yaml).
@@ -555,6 +557,39 @@ For modifications and in-place upgrades of the Kubeflow platform, we provide a r
 - You might need to prune old resources. For that, you would add [labels](https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/labels/) to all your resources from the start.
 - With labels, you can use `kubectl apply` with `--prune` and `--dry-run` to list prunable resources.
 - Nevertheless, with a bit of Kubernetes knowledge, one should be able to upgrade.
+
+### Protect the shared Application CRD
+
+The distribution no longer installs `applications.app.k8s.io` or the `kubeflow` Application used for the Dashboard version.
+Deleting the CRD deletes **all** its Applications across namespaces, including those owned by other installations.
+Check `kubectl get crd applications.app.k8s.io` and, if present, inventory `kubectl get applications.app.k8s.io -A`.
+Skip this step on clusters without the CRD.
+
+1. Pause automated reconciliation and pruning. For plain `kubectl apply`, omit `--prune` and exclude the CRD from future pruning.
+2. For GitOps, sync the following patch in your overlay **on the previous revision** while the CRD is still rendered.
+   Merge any existing Argo CD sync options into the value. The annotations protect the CRD under
+   [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/) and
+   [Flux](https://fluxcd.io/flux/components/kustomize/kustomizations/#prune).
+
+   ```yaml
+   patches:
+   - patch: |-
+       apiVersion: apiextensions.k8s.io/v1
+       kind: CustomResourceDefinition
+       metadata:
+         name: applications.app.k8s.io
+         annotations:
+           argocd.argoproj.io/sync-options: Prune=false,Delete=false
+           kustomize.toolkit.fluxcd.io/prune: disabled
+   ```
+
+3. Verify the annotations on the live CRD. Remove the patch when switching to the new revision, which no longer renders its target.
+   Preview the sync and stop if it would delete the CRD or any unrelated Application.
+   Only retire the distribution's version marker after confirming it has no dependents.
+   Sync once with pruning paused and verify the remaining Applications retain their UIDs before resuming reconciliation.
+
+The Dashboard receives `KUBEFLOW_VERSION` from `dashboard-parameters`.
+Images without [runtime version support](https://github.com/kubeflow/dashboard/pull/537) fall back to their build label when the marker is removed.
 
 ### Handling Immutable Field Errors
 
