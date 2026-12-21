@@ -93,7 +93,10 @@ class DashboardVersionTest(unittest.TestCase):
             overlay = Path(directory) / PLATFORM_DATABASE_KUSTOMIZE_PATH
             shutil.copytree(REPOSITORY_ROOT / PLATFORM_DATABASE_KUSTOMIZE_PATH, overlay)
             # Supply only the ConfigMap patched by the overlay, without any CRDs.
-            base = overlay.parent / "upstream/env/cert-manager/platform-agnostic-multi-user"
+            base = (
+                overlay.parent
+                / "upstream/env/cert-manager/platform-agnostic-multi-user"
+            )
             base.mkdir(parents=True)
             (base / "kustomization.yaml").write_text("resources: [config.yaml]\n")
             (base / "config.yaml").write_text(
