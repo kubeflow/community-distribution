@@ -2,7 +2,7 @@ apiVersion: v2
 name: kserve-payload
 description: Generated KServe payload of the kserve chart; not installable on its own
 version: 0.1.0
-appVersion: "v0.21.0"
+appVersion: "v0.22.0-rc1"
 home: https://github.com/kubeflow/community-distribution
 sources:
 - https://github.com/kubeflow/community-distribution/tree/master/applications/kserve/kserve
