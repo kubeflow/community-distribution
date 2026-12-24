@@ -4846,6 +4846,26 @@ spec:
       app: istio-ingressgateway
       istio: ingressgateway
 ---
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: trainer-search-algorithm
+  namespace: istio-system
+spec:
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/kubeflow-system/sa/kubeflow-trainer-controller-manager
+    to:
+    - operation:
+        ports:
+        - "6789"
+  selector:
+    matchLabels:
+      trainer.kubeflow.org/optimization-job-component: search-algorithm
+---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingWebhookConfiguration
 metadata:
