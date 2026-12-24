@@ -21,8 +21,11 @@ def training_function():
 
     Uses a simple feedforward network on random tensors to verify
     that the Trainer SDK can create and run a TrainJob end-to-end.
+    Reports the loss to the Trainer status server, which the network
+    policy and the Istio authorization policy must admit.
     """
     import torch
+    from kubeflow.trainer import update_trainjob_status
     from torch import nn
     from torch.utils.data import DataLoader, TensorDataset
 
@@ -36,6 +39,9 @@ def training_function():
         loss.backward()
         optimizer.step()
         print(f"loss={loss.item():.4f}")
+
+    if not update_trainjob_status(progress_percent=100, metrics={"loss": loss.item()}):
+        raise RuntimeError("The report to the Trainer status server failed")
 
     print("Training complete")
 
@@ -110,8 +116,11 @@ if __name__ == "__main__":
             func=training_function,
             num_nodes=1,
             resources_per_node={"memory": "2Gi", "cpu": "1"},
-            packages_to_install=["torch<3"],
-            pip_index_urls=["https://download.pytorch.org/whl/cpu"],
+            packages_to_install=["torch<3", "kubeflow"],
+            pip_index_urls=[
+                "https://download.pytorch.org/whl/cpu",
+                "https://pypi.org/simple",
+            ],
         ),
     )
     print(f"Created TrainJob: {job_name}")

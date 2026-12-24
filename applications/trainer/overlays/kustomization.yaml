@@ -4,3 +4,4 @@ namespace: kubeflow-system
 
 resources:
 - ../upstream/overlays/kubeflow-platform
+- status-server-authorization-policy.yaml
