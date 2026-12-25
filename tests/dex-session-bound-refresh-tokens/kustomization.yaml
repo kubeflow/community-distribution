@@ -1,0 +1,12 @@
+# Dex, OAuth2 Proxy and the dashboard as installed by the Dex and OAuth2 Proxy
+# workflow, with the optional session-bound refresh tokens component.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../common/dex/overlays/oauth2-proxy
+- ../../common/oauth2-proxy/overlays/m2m-dex-and-kind
+- ../../applications/dashboard/overlays/istio
+
+components:
+- ../../common/dex/components/session-bound-refresh-tokens

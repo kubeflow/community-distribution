@@ -11,9 +11,13 @@ on:
     - tests/PSS_enable.sh
     - common/dex/base/**
     - common/dex/overlays/oauth2-proxy/**
+    - common/dex/components/session-bound-refresh-tokens/**
+    - tests/dex-session-bound-refresh-tokens/**
+    - tests/dex_session_bound_refresh_tokens_install.sh
     - tests/istio*
     - tests/dex_login_test.py
     - tests/dex_session_refresh_test.py
+    - tests/dex_sign_out_test.py
     - tests/cert_manager_install.sh
     - tests/dashboard_install.sh
     - tests/multi_tenancy_install.sh
@@ -97,6 +101,12 @@ jobs:
 
     - name: Test session refresh
       run: python3 tests/dex_session_refresh_test.py
+
+    - name: Bind the Dex refresh tokens to the Dex session
+      run: ./tests/dex_session_bound_refresh_tokens_install.sh
+
+    - name: Test sign-out
+      run: python3 tests/dex_sign_out_test.py
 
     - name: Collect Logs on Failure
       if: failure()

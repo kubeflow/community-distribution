@@ -44,6 +44,11 @@ centralDashboard:
   registrationFlow: false
   # -- Report anonymous usage metrics.
   collectMetrics: true
+  # -- Address the logout button opens. /oauth2/sign_out clears the OAuth2 Proxy
+  # cookie only. With sessions.enabled in the Dex chart, set
+  # /oauth2/sign_out?rd=%2Fdex%2Flogout so that signing out also revokes the Dex
+  # refresh token.
+  logoutUrl: /oauth2/sign_out
   # -- Dashboard menu, quick link and documentation definitions, as JSON.
   # Empty inherits the upstream document.
   links: ""
