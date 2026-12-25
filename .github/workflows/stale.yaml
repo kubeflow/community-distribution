@@ -13,6 +13,7 @@ jobs:
   stale:
     if: ${{ github.repository == 'kubeflow/community-distribution' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       issues: write
       pull-requests: write
