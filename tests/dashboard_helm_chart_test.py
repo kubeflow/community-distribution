@@ -126,6 +126,10 @@ class DashboardHelmChartTest(unittest.TestCase):
             baseline_checksum,
         )
 
+    def test_dashboard_receives_the_distribution_version(self):
+        parameters = find_manifest(self.manifests, "ConfigMap", "dashboard-parameters")
+        self.assertEqual(parameters["data"]["KUBEFLOW_VERSION"], "26.10.0")
+
     def test_boolean_parameters_render_as_configuration_strings(self):
         dashboard_parameters = find_manifest(
             self.manifests, "ConfigMap", "dashboard-parameters"

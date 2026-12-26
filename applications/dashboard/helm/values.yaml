@@ -37,6 +37,8 @@ identity:
   userIdPrefix: ""
 
 centralDashboard:
+  # -- Kubeflow distribution version displayed by compatible Dashboard images.
+  kubeflowVersion: "26.10.0"
   image:
     # -- Central Dashboard image repository, appended to image.registry.
     repository: dashboard

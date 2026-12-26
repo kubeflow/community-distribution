@@ -74,7 +74,7 @@ class PipelinesHelmChartLifecycleTest(unittest.TestCase):
             {"CustomResourceDefinition"},
         )
         crd_names = {resource["metadata"]["name"] for resource in resources}
-        self.assertIn("applications.app.k8s.io", crd_names)
+        self.assertNotIn("applications.app.k8s.io", crd_names)
         self.assertNotIn("pipelines.pipelines.kubeflow.org", crd_names)
 
     def test_database_values_render_complete_database_scenario(self):
@@ -93,19 +93,14 @@ class PipelinesHelmChartLifecycleTest(unittest.TestCase):
             )
             for resource in resources
         }
-        self.assertIn(
+        self.assertNotIn(
+            ("CustomResourceDefinition", "", "applications.app.k8s.io"),
+            resource_identifiers,
+        )
+        self.assertNotIn(
             ("Application", "kubeflow", "kubeflow"),
             resource_identifiers,
         )
-        application = next(
-            resource
-            for resource in resources
-            if resource["kind"] == "Application"
-            and resource["metadata"]["name"] == "kubeflow"
-            and resource["metadata"].get("namespace") == "kubeflow"
-        )
-        self.assertEqual(application["spec"]["descriptor"]["type"], "kubeflow")
-        self.assertEqual(application["spec"]["descriptor"]["version"], "26.10.0")
         self.assertIn(
             (
                 "DecoratorController",
@@ -297,7 +292,11 @@ class PipelinesHelmChartLifecycleTest(unittest.TestCase):
             for resource in load_rendered_resources(result.stdout)
         }
         self.assertIn(
-            ("Application", "kubeflow", "kubeflow"),
+            ("Deployment", "kubeflow", "ml-pipeline"),
+            resource_identifiers,
+        )
+        self.assertNotIn(
+            ("Certificate", "kubeflow", "kfp-api-webhook-cert"),
             resource_identifiers,
         )
 
