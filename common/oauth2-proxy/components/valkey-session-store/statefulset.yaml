@@ -1,0 +1,175 @@
+# Three Valkey servers, one primary and two replicas, each next to a Sentinel.
+# The sessions live in memory only: when the primary stops, the Sentinels promote
+# a replica within about ten seconds, and the sessions survive as long as one
+# server keeps running.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: oauth2-proxy-valkey
+  namespace: oauth2-proxy
+spec:
+  serviceName: oauth2-proxy-valkey
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: oauth2-proxy-valkey
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: oauth2-proxy-valkey
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: oauth2-proxy-valkey
+      volumes:
+      - name: scripts
+        configMap:
+          name: oauth2-proxy-valkey
+      - name: data
+        emptyDir: {}
+      containers:
+      - name: valkey
+        image: docker.io/valkey/valkey:9.2.2-alpine
+        command:
+        - sh
+        - /scripts/valkey.sh
+        - server
+        env:
+        - name: SERVICE_NAME
+          value: oauth2-proxy-valkey
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: REPLICAS
+          value: "3"
+        # Below the memory limit. When it is reached, Valkey evicts the least
+        # recently used sessions, whose users then log in again.
+        - name: VALKEY_MAXIMUM_MEMORY
+          value: 96mb
+        - name: VALKEY_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: oauth2-proxy-valkey
+              key: password
+        ports:
+        - name: valkey
+          containerPort: 6379
+          protocol: TCP
+        # A restarted server waits up to 90 seconds for the other Sentinels to
+        # fail over before it starts; see valkey.sh.
+        startupProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - valkey-cli -p 6379 --no-auth-warning -a "$VALKEY_PASSWORD" ping | grep -q PONG
+          periodSeconds: 2
+          failureThreshold: 60
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - valkey-cli -p 6379 --no-auth-warning -a "$VALKEY_PASSWORD" ping | grep -q PONG
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - valkey-cli -p 6379 --no-auth-warning -a "$VALKEY_PASSWORD" ping | grep -q PONG
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: scripts
+          mountPath: /scripts
+          readOnly: true
+        - name: data
+          mountPath: /data
+      - name: sentinel
+        image: docker.io/valkey/valkey:9.2.2-alpine
+        command:
+        - sh
+        - /scripts/valkey.sh
+        - sentinel
+        env:
+        - name: SERVICE_NAME
+          value: oauth2-proxy-valkey
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: REPLICAS
+          value: "3"
+        - name: VALKEY_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: oauth2-proxy-valkey
+              key: password
+        ports:
+        - name: sentinel
+          containerPort: 26379
+          protocol: TCP
+        startupProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - valkey-cli -p 26379 --no-auth-warning -a "$VALKEY_PASSWORD" ping | grep -q PONG
+          periodSeconds: 2
+          failureThreshold: 60
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - valkey-cli -p 26379 --no-auth-warning -a "$VALKEY_PASSWORD" ping | grep -q PONG
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - valkey-cli -p 26379 --no-auth-warning -a "$VALKEY_PASSWORD" ping | grep -q PONG
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: scripts
+          mountPath: /scripts
+          readOnly: true
+        - name: data
+          mountPath: /data

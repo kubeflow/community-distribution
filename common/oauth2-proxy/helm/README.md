@@ -71,6 +71,26 @@ session:
   cookieRefresh: 29m
 ```
 
+## Valkey session store
+
+`sessionStore.valkey.enabled=true` keeps the sessions in three Valkey pods
+supervised by Valkey Sentinel instead of the browser cookie, as the Kustomize
+component `common/oauth2-proxy/components/valkey-session-store` does; its
+README describes the behavior and the trade-offs. The chart then refuses to
+render until `credentials.valkeyPassword` is set to at least 16 letters, digits
+or `._~+/=-`, for example from `openssl rand -hex 32`.
+
+```yaml
+credentials:
+  valkeyPassword: <output of openssl rand -hex 32>
+sessionStore:
+  valkey:
+    enabled: true
+```
+
+`tests/oauth2_proxy_valkey_session_store_test.py` keeps the rendered resources
+and `files/valkey.sh` equal to the component.
+
 ## Kustomize Mapping
 
 - `ci/values-m2m-dex-and-kind.yaml`: `common/oauth2-proxy/overlays/m2m-dex-and-kind`
@@ -92,4 +112,3 @@ python3 tests/run_helm_kustomize_comparison.py oauth2-proxy m2m-dex-and-kind
 How this chart is compared, including every declared allowance, is in
 [`ci/comparison.yaml`](ci/comparison.yaml); the descriptor format is documented in
 [`tests/README.md`](../../../tests/README.md).
-

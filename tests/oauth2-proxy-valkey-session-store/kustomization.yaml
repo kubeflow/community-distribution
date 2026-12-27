@@ -1,0 +1,10 @@
+# OAuth2 Proxy as installed by the Dex and OAuth2 Proxy workflow, with the
+# optional Valkey session store component.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../common/oauth2-proxy/overlays/m2m-dex-and-kind
+
+components:
+- ../../common/oauth2-proxy/components/valkey-session-store

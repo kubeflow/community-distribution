@@ -1,0 +1,20 @@
+# Gives every Valkey pod a stable DNS name, which Valkey, Sentinel and OAuth2
+# Proxy use instead of pod IP addresses. The names resolve before the pods are
+# ready, so a starting pod can ask the Sentinels of the others for the primary.
+apiVersion: v1
+kind: Service
+metadata:
+  name: oauth2-proxy-valkey
+  namespace: oauth2-proxy
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: oauth2-proxy-valkey
+  ports:
+  - name: tcp-valkey
+    port: 6379
+    targetPort: valkey
+  - name: tcp-sentinel
+    port: 26379
+    targetPort: sentinel
