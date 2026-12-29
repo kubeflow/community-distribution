@@ -6,7 +6,7 @@ The default Kubeflow platform installation uses three releases, all recorded in
 | Chart | Release | Owned resources |
 | --- | --- | --- |
 | `../helm-crds` | `trainer-apis` | Five Trainer and JobSet definitions, retained on uninstall |
-| `.` | `trainer` | 35 control-plane resources, including Trainer and JobSet controllers, webhooks and permissions |
+| `.` | `trainer` | 36 control-plane resources, including Trainer and JobSet controllers, webhooks and permissions |
 | `../helm-runtimes` | `trainer-runtimes` | Eight default ClusterTrainingRuntime objects |
 
 The source is `applications/trainer/overlays`, synchronized from Trainer v2.4.0-rc.0.
