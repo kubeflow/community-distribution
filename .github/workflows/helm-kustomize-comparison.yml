@@ -28,6 +28,7 @@ permissions:
 jobs:
   discover-components:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Discover comparison components
     outputs:
       components: ${{ steps.discover.outputs.components }}
@@ -58,6 +59,7 @@ jobs:
   compare:
     needs: discover-components
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Compare ${{ matrix.component }}
     strategy:
       # Every component reports its own verdict; one failure must not hide the
@@ -87,6 +89,7 @@ jobs:
 
   chart-behavior-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     name: Test chart behavior
     steps:
     - name: Checkout code
