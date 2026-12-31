@@ -11,6 +11,7 @@ on:
     - tests/notebooks_install.sh
     - tests/notebooks_spark_connect_test.sh
     - tests/spark_connect_session.py
+    - tests/requirements.txt
     - tests/notebook.spark.test.kubeflow-user-example-com.yaml
     - tests/istio*
     - tests/multi_tenancy_install.sh

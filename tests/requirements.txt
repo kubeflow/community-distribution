@@ -1,0 +1,1 @@
+kubeflow[spark]==0.5.0
