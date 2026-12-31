@@ -1,9 +1,10 @@
 #!/bin/bash
 set -euxo pipefail
 
-# The Kubeflow SDK is installed unpinned below, so this test always runs against the
-# latest stable release. Spark support in the SDK is new and its API is still settling,
-# so an SDK release can break this test with no change in this repository.
+# The Kubeflow SDK is pinned in tests/requirements.txt (updated via Dependabot), so
+# this test runs against a known-compatible release. Spark support in the SDK is new
+# and its API is still settling, so an unpinned SDK release can break this test with
+# no change in this repository.
 on_failure() {
   echo "::error::Spark Connect from Workspace test failed. If this started without a" \
     "related change here, a new Kubeflow SDK release may have changed the Spark API." \
@@ -32,11 +33,14 @@ kubectl auth can-i create sparkconnects \
   --as="system:serviceaccount:${KF_PROFILE}:${WORKSPACE_SERVICE_ACCOUNT}" \
   -n "${KF_PROFILE}" | grep -qx yes
 
-# Install the Kubeflow SDK with its "spark" extra at the latest stable release, rather
+# Install the Kubeflow SDK with its "spark" extra from tests/requirements.txt, rather
 # than the older copy the Workspace image ships. The resolver reports protobuf conflicts
 # against the pre-installed kfp packages; they do not affect Spark.
+kubectl -n "${KF_PROFILE}" cp \
+  ./tests/requirements.txt \
+  "${WORKSPACE_POD}:/home/jovyan/requirements.txt"
 kubectl -n "${KF_PROFILE}" exec "${WORKSPACE_POD}" -- \
-  python -m pip install --quiet --upgrade "kubeflow[spark]"
+  python -m pip install --quiet --upgrade -r /home/jovyan/requirements.txt
 
 # Pin the Spark Connect client to the server version the SDK will provision. The spark
 # extra and constants.DEFAULT_SPARK_VERSION can disagree -- in SDK 0.5.0 the extra pins
