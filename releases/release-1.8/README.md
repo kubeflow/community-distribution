@@ -31,14 +31,14 @@ The 1.8 release cycle is proposed as follows
 TODO: upon agreement on the dates above
 | **When** | **Week** | **Who** | **What** |
 | -------- | -------- | ------- | -------- |
-| Mon May 1st 2023 | Week 0 | Release manager | [Preparation](../handbook.md#preparation) |
+| Mon May 1st 2023 | Week 0 | Release manager | [Preparation](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#preparation) |
 | Wed May 10th 2023 | Week 1 | Release manager | Start of Release Cycle |
-| Wed May 10th 2023 | Week 1 | Community | [Development](../handbook.md#development-10-weeks) |
-| Wed Aug 2nd 2023 | Week 13 | Release team | [Feature Freeze](../handbook.md#feature-freeze-2-weeks) |
+| Wed May 10th 2023 | Week 1 | Community | [Development](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#development-10-weeks) |
+| Wed Aug 2nd 2023 | Week 13 | Release team | [Feature Freeze](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
 | Wed Aug 2nd 2023 | Week 13 | Release manager, WG leads | Manifest synchronization starts |
 | Wed Aug 2nd 2023 | Week 13 | Documentation lead | Documentation updates start |
 | Wed Sept 7th 2023 | Week 18 | Release manager, WG leads | Manifest synchronization ends |
-| Wed Sept 7th 2023 | Week 18 | Release manager | [v1.8-rc.0 Released](../handbook.md#feature-freeze-2-weeks) |
+| Wed Sept 7th 2023 | Week 18 | Release manager | [v1.8-rc.0 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
 | Wed Sept 7th 2023 | Week 18 | Manifests WG | Manifests testing and bug fixing starts |
 | Wed Sept 15th 2023| Week 19 | Manifests WG | Manifests testing and bug fixing ends |
 | Wed Sept 15th 2023 | Week 19 | Distributions | Distribution testing starts |

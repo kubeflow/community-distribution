@@ -32,14 +32,14 @@ The 1.9 release cycle is proposed as follows
 
 | **When** | **Week** | **Who** | **What** |
 | -------- | -------- | ------- | -------- |
-| Monday, Jan 8th 2024 | Week 0 | Release manager | [Preparation](../handbook.md#preparation) |
+| Monday, Jan 8th 2024 | Week 0 | Release manager | [Preparation](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#preparation) |
 | Monday, Jan 15th 2024 | Week 1 | Release manager | Start of Release Cycle |
-| Monday, Jan 15th 2024 | Week 1 | Community | [Development](../handbook.md#development-10-weeks) |
+| Monday, Jan 15th 2024 | Week 1 | Community | [Development](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#development-10-weeks) |
 | Monday, Mar 4th 2024 | Week 8 | Release team | Release team checkpoint - Development should be at least 50% complete; initial documentation and test plan |
-| Monday, Apr 15th 2024 | Week 14 | Release team | [Feature Freeze](../handbook.md#feature-freeze-2-weeks) |
+| Monday, Apr 15th 2024 | Week 14 | Release team | [Feature Freeze](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
 | Monday, Apr 15th 2024 | Week 14 | Release manager, WG leads | Manifest synchronization starts |
 | Monday, Apr 15th 2024 | Week 14 | Documentation lead | Documentation updates start |
-| Monday, Apr 29th 2024 | Week 16 | Release manager | [v1.9-rc.0 Released](../handbook.md#feature-freeze-2-weeks) |
+| Monday, Apr 29th 2024 | Week 16 | Release manager | [v1.9-rc.0 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
 | Monday, May 13th 2024 | Week 18 | Release manager, WG leads | Manifest synchronization ends |
 | Monday, May 13rd 2024 | Week 18 | Manifests WG | Manifests testing and bug fixing starts |
 | Monday, May 20th 2024 | Week 19 | Manifests WG | Manifests testing and bug fixing ends |
