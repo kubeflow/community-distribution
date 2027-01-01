@@ -26,5 +26,5 @@
 | OpenShift | [@VaishnaviHire](https://github.com/VaishnaviHire), [@LaVLaS](https://github.com/LaVLaS) |
 
 
-- The definition of the release team roles and responsibilities can be found at [release handbook](../handbook.md)
+- The definition of the release team roles and responsibilities can be found at [release handbook](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md)
 - The timeline for the release can be found at [release-1.6 documentation](README.md)

@@ -29,24 +29,24 @@ The 1.6 release cycle is proposed as follows
 
 | **When** | **Week** | **Who** | **What** |
 | -------- | -------- | ------- | -------- |
-| Wed Mar 9th 2022 | Week 0 | Release Manager | [Preparation](../handbook.md#preparation) |
+| Wed Mar 9th 2022 | Week 0 | Release Manager | [Preparation](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#preparation) |
 | Wed Mar 16th 2022 | Week 1 | Release Manager | Start of Release Cycle |
-| Wed Mar 16th 2022 | Week 1 | Community | [Development](../handbook.md#development-10-weeks) |
-| Wed Jun 29th 2022 | Week 16 | Release Team | [Feature Freeze](../handbook.md#feature-freeze-2-weeks) |
-| Wed Jun 29th 2022 | Week 16 | Manifest WG | [v1.6-rc.0 Released](../handbook.md#feature-freeze-2-weeks) |
-| Wed Jun 29th 2022 | Week 16 | Documentation Lead | [Documentation](../handbook.md#documentation) |
-| Wed Jul 13th 2022 | Week 18 | Release Team | [Manifests Testing](../handbook.md#manifests-testing-1-week) |
-| Wed Jul 13th 2022 | Week 18 | Release Team | [v1.6-rc.1 Released](../handbook.md#feature-freeze-2-weeks) |
-| Wed Jul 20th 2022 | Week 19 | Release Team | End of [Manifests Testing](../handbook.md#manifests-testing-1-week) |
-| Wed Jul 20th 2022 | Week 19 | Manifest WG | [v1.6-rc.2 Released](../handbook.md#feature-freeze-2-weeks) |
-| Wed Jul 20th 2022 | Week 19 | Release Team and Distribution Representative | [Distribution Testing](../handbook.md#distribution-testing-3-weeks) |
-| Wed Aug 31st 2022 | Week 25 | Release Team and Distribution Representative | End of [Distribution Testing](../handbook.md#distribution-testing-3-weeks) |
-| Wed Aug 31st 2022 | Week 25 | Manifest WG | (optional) [v1.6-rc.3 Released](../handbook.md#distribution-testing-3-weeks) |
-| Wed Aug 31st 2022 | Week 25 | Documentation Lead | End of [Documentation](../handbook.md#documentation) |
-| Wed Sep 7th 2022 | Week 26 | Release Team | **v1.6** [Release Day](../handbook.md/#release) |
+| Wed Mar 16th 2022 | Week 1 | Community | [Development](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#development-10-weeks) |
+| Wed Jun 29th 2022 | Week 16 | Release Team | [Feature Freeze](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
+| Wed Jun 29th 2022 | Week 16 | Manifest WG | [v1.6-rc.0 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
+| Wed Jun 29th 2022 | Week 16 | Documentation Lead | [Documentation](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#documentation) |
+| Wed Jul 13th 2022 | Week 18 | Release Team | [Manifests Testing](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#manifests-testing-1-week) |
+| Wed Jul 13th 2022 | Week 18 | Release Team | [v1.6-rc.1 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
+| Wed Jul 20th 2022 | Week 19 | Release Team | End of [Manifests Testing](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#manifests-testing-1-week) |
+| Wed Jul 20th 2022 | Week 19 | Manifest WG | [v1.6-rc.2 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
+| Wed Jul 20th 2022 | Week 19 | Release Team and Distribution Representative | [Distribution Testing](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#distribution-testing-3-weeks) |
+| Wed Aug 31st 2022 | Week 25 | Release Team and Distribution Representative | End of [Distribution Testing](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#distribution-testing-3-weeks) |
+| Wed Aug 31st 2022 | Week 25 | Manifest WG | (optional) [v1.6-rc.3 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#distribution-testing-3-weeks) |
+| Wed Aug 31st 2022 | Week 25 | Documentation Lead | End of [Documentation](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#documentation) |
+| Wed Sep 7th 2022 | Week 26 | Release Team | **v1.6** [Release Day](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#release) |
 | Wed Sep 7th 2022 | Week 26 | Release Team | Publish Release Blog |
 | Mon Sep 12th 2022 | Week 27 | Release Team | Release Retrospective |
 
 ## Phases
 
-Please refer to the [release handbook](../handbook.md)
+Please refer to the [release handbook](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md)

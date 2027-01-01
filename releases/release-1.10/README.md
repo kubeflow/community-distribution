@@ -34,13 +34,13 @@ The 1.10 release cycle is proposed as follows
 
 | **When** | **Week** | **Who** | **What** |
 | -------- | -------- | ------- | -------- |
-| Monday, Oct 7th 2024  | Week 0  | Release Manager | [Preparation](../handbook.md#preparation)                                                          |
+| Monday, Oct 7th 2024  | Week 0  | Release Manager | [Preparation](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#preparation)                                                          |
 | Monday, Oct 7th 2024  | Week 0  | Release Manager | Start of Release cycle                                                                             |
-| Monday, Oct 14h 2024  | Week 1  | Community |  [Development](../handbook.md#development-10-weeks)                                                |
+| Monday, Oct 14h 2024  | Week 1  | Community |  [Development](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#development-10-weeks)                                                |
 | Monday, Nov 18th 2024 | Week 6  | Release team | Release team checkpoint - Development should be at least 50% complete; initial documentation and test plan |
 | Friday, Dec 20th      | Week 9  | Release team | End of year final check                                                                            |
-| Monday, Jan 20th 2025 | Week 14 | Release team | [Feature Freeze](../handbook.md#feature-freeze-2-weeks), manifest synchronization starts, documentation updates start |
-| Monday, Jan 20th 2025 | Week 14 | Release manager | [v1.10-rc.0 Released](../handbook.md#feature-freeze-2-weeks) |
+| Monday, Jan 20th 2025 | Week 14 | Release team | [Feature Freeze](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks), manifest synchronization starts, documentation updates start |
+| Monday, Jan 20th 2025 | Week 14 | Release manager | [v1.10-rc.0 Released](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md#feature-freeze-2-weeks) |
 | Monday, Feb 10th 2025 | Week 17 | Community | Manifest synchronization ends, manifest testing and bug fixing start |
 | Monday, Feb 24th 2025 | Week 19 | Community| Manifests testing and bug fixing ends, distribution testing starts |
 | Monday, Mar 10th 2025 | Week 22 | Distributions   | Distribution testing ends, pre-release bug fixing stage starts |

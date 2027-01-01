@@ -13,6 +13,6 @@
 | Data WG Liaison(s) - Model Registry | Matteo Mortari (GitHub: [@tarilabs](https://github.com/tarilabs) / Slack: `Matteo Mortari`) <br> Adysen Rothman (GitHub: [@adysenrothman](https://github.com/adysenrothman) / Slack: `Adysen Rothman`) <br>  Jon Burdo (GitHub: [@jonburdo](https://github.com/jonburdo) / Slack: `Jon Burdo`)|
 | KServe Liaison(s) | Vraj Bhatt (GitHub: [@vrajjbhatt](https://github.com/vrajjbhatt) / Slack: `Vraj Bhatt`) |
 
-- The definition of the release team roles and responsibilities can be found at [release handbook](../handbook.md)
+- The definition of the release team roles and responsibilities can be found at [release handbook](https://github.com/kubeflow/community/blob/828eb5935c9f4e07c73cfd1951d21f125dcd4e06/releases/handbook.md)
 - The timeline for the release can be found [here](README.md).
 
