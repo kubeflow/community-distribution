@@ -215,7 +215,7 @@ data:
         # Override JWKS endpoint: Dex will fetch Keycloak's JWKs from here.
         # This is useful when issuer discovery fails or when the IdP uses
         # self-signed / internal-only certificates.
-        # Keycloak's endpoint /realms/{realm}/protocol/openid-connect/certs. See the Keycloak documentation here https://www.keycloak.org/docs/latest/securing_apps/index.html#certificate-endpoint
+        # Keycloak's endpoint /realms/{realm}/protocol/openid-connect/certs. See the Keycloak documentation here https://www.keycloak.org/securing-apps/overview
         jwksUri: $KEYCLOAK_JWKS_URI
         clientID: $CLIENT_ID
         clientSecret: $CLIENT_SECRET
